@@ -82,7 +82,7 @@ def page(t):
 <link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=20261214e">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214f">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -112,8 +112,9 @@ def page(t):
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="../../privacy/">Privacy</a></span></div></footer>
-<script src="../../assets/site.js?v=20261214e" defer></script>
-<script src="../../assets/share.js?v=20261214e" defer></script>
+<script src="../../assets/site.js?v=20261214f" defer></script>
+<script src="../../assets/share.js?v=20261214f" defer></script>
+<script src="../../assets/tool-anim.js?v=20261214f" defer></script>
 </body>
 </html>
 '''

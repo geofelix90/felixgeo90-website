@@ -367,3 +367,29 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
 
 .stage .hint{top:22px;right:18px;bottom:auto;left:auto;transition:opacity .2s}.stage:has(.info.show) .hint{opacity:0}
 @media (max-width:640px){.stage .hint{display:none}}
+
+/* tool animations */
+.scene{background:linear-gradient(180deg,#F8FAFC,#EEF3F6);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 16px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.scene .flow{stroke-dasharray:8 10;animation:dashflow var(--spd,1.6s) linear infinite}
+.scene .flow.amber{stroke-dasharray:6 9}
+.scene .air{stroke-dasharray:14 12;animation:dashflow var(--spd,1.4s) linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-36}}
+.scene .blink{animation:sblink 1.4s steps(2) infinite}.scene .blink.d2{animation-delay:.45s}.scene .blink.d3{animation-delay:.9s}
+@keyframes sblink{50%{opacity:.2}}
+.scene .rec{animation:sblink 1s steps(2) infinite}
+.scene .spin{animation:sspin var(--spd,1s) linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sspin{to{transform:rotate(360deg)}}
+.scene .puff{animation:puff 1.6s ease-out infinite;opacity:0}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:.8}100%{transform:translate(6px,-22px) scale(1.8);opacity:0}}
+.scene .tstep{transition:fill .4s}
+.kpi>div{transition:transform .25s,box-shadow .25s}
+.kpi>div.bump{animation:bump .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes bump{40%{transform:scale(1.035);box-shadow:0 10px 26px -14px rgba(15,118,110,.55)}}
+.panel.enter{animation:fadeup .7s cubic-bezier(.2,.7,.1,1) both}
+.seg button{transition:background .2s,color .2s,box-shadow .2s,transform .15s}.seg button:active{transform:scale(.96)}
+.calc input[type=checkbox]{transition:transform .15s}.calc input[type=checkbox]:checked{animation:tick .3s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes tick{50%{transform:scale(1.25)}}
+.bars .b .t i,.road .rb{transition:width .7s cubic-bezier(.2,.7,.1,1)}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+@media print{.scene{display:none}}

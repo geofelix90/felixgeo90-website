@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=20261214e">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214f">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cable tray fill calculator", "url": "https://felixgeo90.com/tools/cable-tray-fill/", "description": "Free cable tray fill calculator. Mix Cat6, Cat6A, fibre and power cables, check fill % against your limit and see the minimum tray width.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Felix George", "url": "https://felixgeo90.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://felixgeo90.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Cable tray fill calculator", "item": "https://felixgeo90.com/tools/cable-tray-fill/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is cable tray fill calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Add up each cable’s cross-sectional area (π × diameter² ÷ 4 × quantity) and divide by the tray’s width × loading depth."}}, {"@type": "Question", "name": "What is the maximum cable tray fill?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the standard and the project specification. Many specifications cap fill at 40–50% to leave room for heat dissipation and future cables."}}, {"@type": "Question", "name": "What is the diameter of a Cat6A cable?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 6–8 mm depending on the construction. Unshielded Cat6A is often around 7.5 mm; always use the datasheet value."}}]}]</script>
 </head>
 <body>
@@ -100,11 +100,14 @@
     // cross-section
     const c=$('#cv'),dpr=devicePixelRatio||1,Wc=c.clientWidth,Hc=180;c.width=Wc*dpr;c.height=Hc*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,Wc,Hc);
     const sc=Math.min((Wc-30)/W,(Hc-30)/(D*1.15)),tw=W*sc,td=D*sc,ox=(Wc-tw)/2,oy=Hc-12;
-    x.strokeStyle='#0B1220';x.lineWidth=3;x.beginPath();x.moveTo(ox,oy-td*1.12);x.lineTo(ox,oy);x.lineTo(ox+tw,oy);x.lineTo(ox+tw,oy-td*1.12);x.stroke();
-    x.setLineDash([5,4]);x.strokeStyle='#94A3B8';x.lineWidth=1;x.beginPath();x.moveTo(ox,oy-td);x.lineTo(ox+tw,oy-td);x.stroke();x.setLineDash([]);
     const list=[];rows.forEach((r,i)=>{for(let k=0;k<Math.min(r.n,1500);k++)list.push([r.od,COL[i%6]]);});list.sort((a,b)=>b[0]-a[0]);
-    let cx=0,cy=0,rowH=0;const effW=W;
-    for(const [od,col] of list){ if(cx+od>effW){cx=0;cy+=rowH*0.87;rowH=0;} const px=ox+(cx+od/2)*sc,py=oy-(cy+od/2)*sc; if(py-od/2*sc<oy-td*1.12-2)break; x.fillStyle=col;x.globalAlpha=.85;x.beginPath();x.arc(px,py,Math.max(1,od/2*sc-0.4),0,7);x.fill();x.globalAlpha=1;cx+=od;rowH=Math.max(rowH,od);}
+    let cx=0,cy=0,rowH=0;const pts=[];
+    for(const [od,col] of list){ if(cx+od>W){cx=0;cy+=rowH*0.87;rowH=0;} const px=ox+(cx+od/2)*sc,py=oy-(cy+od/2)*sc; if(py-od/2*sc<oy-td*1.12-2)break; pts.push([px,py,Math.max(1,od/2*sc-0.4),col]);cx+=od;rowH=Math.max(rowH,od);}
+    const tray=()=>{x.clearRect(0,0,Wc,Hc);x.strokeStyle='#0B1220';x.lineWidth=3;x.beginPath();x.moveTo(ox,oy-td*1.12);x.lineTo(ox,oy);x.lineTo(ox+tw,oy);x.lineTo(ox+tw,oy-td*1.12);x.stroke();x.setLineDash([5,4]);x.strokeStyle='#94A3B8';x.lineWidth=1;x.beginPath();x.moveTo(ox,oy-td);x.lineTo(ox+tw,oy-td);x.stroke();x.setLineDash([]);};
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),DUR=reduce?0:650,id=(window.__trayAnim=(window.__trayAnim||0)+1);
+    (function anim(now){ if(id!==window.__trayAnim)return; tray(); const p=DUR?Math.min(1,(now-t0)/DUR):1;
+      pts.forEach(([px,py,r,col],i)=>{const d=Math.min(1,Math.max(0,(p*1.6-(i/pts.length)*0.6)));const e=1-Math.pow(1-d,3);const yy=(oy-td*1.4)+(py-(oy-td*1.4))*e;if(d<=0)return;x.fillStyle=col;x.globalAlpha=.85*d+.15;x.beginPath();x.arc(px,yy,r,0,7);x.fill();});x.globalAlpha=1;
+      if(p<1)requestAnimationFrame(anim); })(t0);
   }
   document.querySelectorAll('#w,#d,#lim').forEach(e=>e.addEventListener('input',calc));addEventListener('resize',calc);
   draw();
@@ -121,8 +124,9 @@
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="../../privacy/">Privacy</a></span></div></footer>
-<script src="../../assets/site.js?v=20261214e" defer></script>
-<script src="../../assets/share.js?v=20261214e" defer></script>
+<script src="../../assets/site.js?v=20261214f" defer></script>
+<script src="../../assets/share.js?v=20261214f" defer></script>
+<script src="../../assets/tool-anim.js?v=20261214f" defer></script>
 <script src="../../assets/consent.js?v=1" defer></script>
 </body>
 </html>
