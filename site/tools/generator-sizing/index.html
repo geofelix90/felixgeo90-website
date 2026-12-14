@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJFJDZ56"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>Data Center Generator Sizing Calculator (kVA, N+1, 2N, Fuel) | Felix George</title>
+<meta name="description" content="Free generator sizing calculator for data centers. Size kVA from UPS, cooling and other loads with derating, margin, N/N+1/2N sets and fuel storage.">
+<link rel="canonical" href="https://felixgeo90.com/tools/generator-sizing/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="Data Center Generator Sizing Calculator (kVA, N+1, 2N, Fuel) | Felix George"><meta property="og:description" content="Free generator sizing calculator for data centers. Size kVA from UPS, cooling and other loads with derating, margin, N/N+1/2N sets and fuel storage.">
+<meta property="og:url" content="https://felixgeo90.com/tools/generator-sizing/"><meta property="og:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214d">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generator sizing calculator", "url": "https://felixgeo90.com/tools/generator-sizing/", "description": "Free generator sizing calculator for data centers. Size kVA from UPS, cooling and other loads with derating, margin, N/N+1/2N sets and fuel storage.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Felix George", "url": "https://felixgeo90.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://felixgeo90.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Generator sizing calculator", "item": "https://felixgeo90.com/tools/generator-sizing/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you size a generator for a data center?", "acceptedAnswer": {"@type": "Answer", "text": "Add the UPS input (IT load divided by UPS efficiency, plus battery recharge), cooling and other loads, convert to kVA with the power factor, then add margin and derate for site temperature and altitude."}}, {"@type": "Question", "name": "How much fuel does a data center need on site?", "acceptedAnswer": {"@type": "Answer", "text": "Uptime Institute requires at least 12 hours of on-site fuel for every Tier; many owners specify 24 to 72 hours."}}, {"@type": "Question", "name": "Why derate generators in Qatar?", "acceptedAnswer": {"@type": "Answer", "text": "Generator output falls at high ambient temperature. Summer temperatures in the Gulf often exceed the rating conditions, so use the manufacturer’s derating curve."}}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../#expertise">Expertise</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../cctv-storage/">CCTV storage</a><a href="../pue/">PUE</a><a href="../ups-runtime/">UPS runtime</a><a href="../rack-heat-load/">Heat load</a><a href="../generator-sizing/">Generator</a><a href="../cable-tray-fill/">Tray fill</a><a href="../tier-checklist/">Tier checklist</a><a href="../../insights/">Insights</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<section class="tool-hero"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#tools">Tools</a> / Generator</nav>
+  <div class="eyebrow">TOOL 05 · STANDBY POWER</div>
+  <h1>Generator sizing calculator</h1>
+  <p class="lead" style="margin-top:16px">Size standby generators from the UPS, cooling and building loads, with derating for hot climates, a design margin, N, N+1 or 2N sets, and the fuel to store.</p>
+  <div class="tabs"><a href="../cctv-storage/">CCTV storage</a><a href="../pue/">PUE</a><a href="../ups-runtime/">UPS runtime</a><a href="../rack-heat-load/">Heat load</a><a href="../generator-sizing/" class="on" aria-current="page">Generator</a><a href="../cable-tray-fill/">Tray fill</a><a href="../tier-checklist/">Tier checklist</a></div>
+</div></section>
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>Loads on the generator</h2>
+      <p class="sub">Everything the generator must carry when the utility fails.</p>
+      <div class="f"><label for="it">Critical IT load (UPS output), kW</label><input type="number" id="it" min="0" value="400"></div>
+      <div class="row2">
+        <div class="f"><label for="ueff">UPS efficiency %</label><input type="number" id="ueff" min="80" max="99.5" step="0.5" value="95"></div>
+        <div class="f"><label for="rech">Battery recharge %</label><input type="number" id="rech" min="0" max="30" value="10"><small>Extra UPS input while batteries recharge.</small></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="mech">Cooling / mechanical, kW</label><input type="number" id="mech" min="0" value="220"></div>
+        <div class="f"><label for="oth">Lighting, BMS, other, kW</label><input type="number" id="oth" min="0" value="30"></div>
+      </div>
+      <div class="f" style="margin:0"><label for="pf">Generator power factor</label><select id="pf"><option value="0.8" selected>0.8 (standard rating)</option><option value="0.9">0.9</option><option value="1">1.0</option></select></div>
+    </div>
+    <div class="panel">
+      <h2>Site conditions &amp; design</h2>
+      <p class="sub">Qatar summers push generators hard: derate for heat.</p>
+      <div class="row2">
+        <div class="f"><label for="der">Site derating %</label><input type="number" id="der" min="0" max="40" value="10"><small>From the manufacturer's curve for ambient temperature and altitude.</small></div>
+        <div class="f"><label for="mar">Design margin %</label><input type="number" id="mar" min="0" max="50" value="15"><small>Growth and step-load headroom.</small></div>
+      </div>
+      <div class="f"><label>Configuration</label><div class="seg" id="cfg"><button data-v="n">N</button><button data-v="n1" class="on">N+1</button><button data-v="2n">2N</button></div></div>
+      <div class="f"><label for="size">Generator set size, kVA <span class="v">(prime/standby per your spec)</span></label><select id="size"></select></div>
+      <div class="row2">
+        <div class="f" style="margin:0"><label for="hrs">Fuel autonomy, hours</label><input type="number" id="hrs" min="1" value="24"><small>Uptime requires at least 12 h on site.</small></div>
+        <div class="f" style="margin:0"><label for="lpk">Fuel use, L per kWh</label><input type="number" id="lpk" min="0.15" max="0.5" step="0.01" value="0.27"><small>Typical diesel at 75–100% load.</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub" id="sum"></p>
+      <div class="kpi">
+        <div class="hero-k"><b id="kreq">0 kVA</b><span>Required generator capacity (after derating and margin)</span></div>
+        <div class="hdd" style="grid-column:1/-1;background:#fff;border:2px solid var(--teal)"><span style="font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.04em">GENERATOR SUMMARY</span><b id="kgens" style="font-size:34px;margin-top:4px">0</b><span id="kgensb" style="font-size:14px;color:var(--ink2)"></span><div id="gensv" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;border:0;background:none"></div></div>
+        <div><b id="kkw">0</b><span>Running load, kW</span></div>
+        <div><b id="kload">0%</b><span>Load per running set</span></div>
+        <div><b id="kfuel">0</b><span>Fuel use, L/h</span></div>
+        <div><b id="ktank">0</b><span>Fuel storage, litres</span></div>
+      </div>
+      <table class="tbl" id="tbl"></table>
+      <div class="note" id="msg"></div>
+      <div class="note"><b>How this is calculated.</b> UPS input = IT ÷ efficiency × (1 + recharge). Running load = UPS input + mechanical + other. Required kVA = load ÷ PF × (1 + margin) ÷ (1 − derating). Sets for N = ceil(required ÷ set size); N+1 adds one set; 2N doubles. Fuel uses the running kW load. Check step loads, motor starting, harmonics and the manufacturer's derating curve before final selection.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  const SIZES=[100,150,200,250,300,350,400,450,500,550,630,700,800,900,1000,1100,1250,1400,1500,1650,1750,2000,2250,2500,2750,3000,3300];
+  $('#size').innerHTML=SIZES.map(s=>`<option value="${s}"${s==1000?' selected':''}>${f(s)} kVA</option>`).join('');
+  let cfg='n1';
+  function calc(){
+    const upsIn=v('it')/(v('ueff')/100)*(1+v('rech')/100),kw=upsIn+v('mech')+v('oth'),pf=v('pf'),der=Math.min(0.6,v('der')/100);
+    const req=kw/pf*(1+v('mar')/100)/(1-der),S=v('size'),n=Math.max(1,Math.ceil(req/S)),tot=cfg==='n'?n:cfg==='n1'?n+1:2*n,run=cfg==='2n'?n*2:tot;
+    const per=kw/pf/(S*(1-der))/ (cfg==='2n'?n:run)*100;
+    $('#kreq').textContent=f(req)+' kVA';$('#kkw').textContent=f(kw);$('#kload').textContent=f(per)+'%';
+    const lph=kw*v('lpk');$('#kfuel').textContent=f(lph);$('#ktank').textContent=f(lph*v('hrs'));
+    $('#kgens').textContent=`${tot} × ${f(S)} kVA`;
+    $('#kgensb').innerHTML=`${n} needed${cfg==='n1'?' + 1 spare (N+1)':cfg==='2n'?` on side A + ${n} on side B (2N)`:' (N, no spare)'} · ${f(tot*S)} kVA installed`;
+    let g='';for(let i=0;i<tot;i++){const spare=(cfg==='n1'&&i===tot-1),b=cfg==='2n'&&i>=n;g+=`<span style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:32px;border-radius:7px;font:600 11px var(--mono);color:#fff;background:${spare?'#94A3B8':b?'#F59E0B':'#0F766E'}">${spare?'SPARE':(b?'B':'A')+(b?i-n+1:i+1)}</span>`;}
+    $('#gensv').innerHTML=g;
+    $('#sum').textContent=`${f(kw)} kW running load · PF ${pf} · ${v('der')}% derating · ${cfg==='n'?'N':cfg==='n1'?'N+1':'2N'}`;
+    $('#tbl').innerHTML=`<tr><td>UPS input (IT ÷ eff × recharge)</td><td>${f(upsIn)} kW</td></tr><tr><td>+ Mechanical</td><td>${f(v('mech'))} kW</td></tr><tr><td>+ Other</td><td>${f(v('oth'))} kW</td></tr><tr><td>Running load</td><td>${f(kw)} kW · ${f(kw/pf)} kVA</td></tr><tr><td>+ ${v('mar')}% margin, ${v('der')}% derating</td><td>${f(req)} kVA</td></tr><tr><td>Fuel for ${v('hrs')} h</td><td>${f(lph*v('hrs'))} L</td></tr>`;
+    const m=$('#msg');
+    if(per>80)m.innerHTML='<b>High loading:</b> each running set is above 80%. Consider a larger set size for step-load and growth headroom.';
+    else if(per<30)m.innerHTML='<b>Light loading:</b> each running set is below 30%. Long runs at light load can cause wet stacking; consider smaller sets or a load bank.';
+    else m.innerHTML='<b>Good loading:</b> each running set sits in a healthy 30–80% range.';
+    if(v('hrs')<12)m.innerHTML+=' <span class="warn">Fuel autonomy is below the 12 hours Uptime requires.</span>';
+  }
+  document.querySelectorAll('.calc input,.calc select').forEach(e=>e.addEventListener('input',calc));
+  document.querySelectorAll('#cfg button').forEach(b=>b.onclick=()=>{cfg=b.dataset.v;document.querySelectorAll('#cfg button').forEach(z=>z.classList.toggle('on',z===b));calc();});
+  calc();
+})();
+</script>
+
+<section class="wrap" style="padding:20px 24px 60px">
+  <h2 style="font-size:32px;margin-bottom:20px">Frequently asked questions</h2>
+  <div class="grid" style="gap:12px"><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">How do you size a generator for a data center?</summary><p style="margin:10px 0 0">Add the UPS input (IT load divided by UPS efficiency, plus battery recharge), cooling and other loads, convert to kVA with the power factor, then add margin and derate for site temperature and altitude.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">How much fuel does a data center need on site?</summary><p style="margin:10px 0 0">Uptime Institute requires at least 12 hours of on-site fuel for every Tier; many owners specify 24 to 72 hours.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">Why derate generators in Qatar?</summary><p style="margin:10px 0 0">Generator output falls at high ambient temperature. Summer temperatures in the Gulf often exceed the rating conditions, so use the manufacturer’s derating curve.</p></details></div>
+  <div class="card" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:16px;align-items:center"><img src="../../assets/felix-george.jpg" alt="Felix George" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b style="font-family:var(--display);font-size:20px">Built by Felix George</b><p style="margin:2px 0 0">Technical Lead – Critical Infrastructure · RCDD · ATD · PMP · CPP</p></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="https://wa.me/97450956455">Discuss your project</a><a class="btn ghost" href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214d" defer></script>
+<script src="../../assets/share.js?v=20261214d" defer></script>
+</body>
+</html>

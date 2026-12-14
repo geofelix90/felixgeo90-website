@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJFJDZ56"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>What Is PUE? Data Center Energy Overhead Explained | Felix George</title>
+<meta name="description" content="PUE explained: total facility power divided by IT power. The global average is about 1.54; the best fleets reach 1.09. Where the overhead goes, and how to close the gap.">
+<link rel="canonical" href="https://felixgeo90.com/insights/data-center-pue-energy-overhead/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="What Is PUE? Data Center Energy Overhead Explained | Felix George"><meta property="og:description" content="PUE explained: total facility power divided by IT power. The global average is about 1.54; the best fleets reach 1.09. Where the overhead goes, and how to close the gap.">
+<meta property="og:url" content="https://felixgeo90.com/insights/data-center-pue-energy-overhead/"><meta property="og:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="author" content="Felix George">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214c">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your data center probably spends more energy fighting heat than you think", "description": "PUE explained: total facility power divided by IT power. The global average is about 1.54; the best fleets reach 1.09. Where the overhead goes, and how to close the gap.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "@id": "https://felixgeo90.com/#person", "name": "Felix George", "url": "https://felixgeo90.com/", "jobTitle": "Technical Lead – Critical Infrastructure"}, "publisher": {"@type": "Person", "@id": "https://felixgeo90.com/#person", "name": "Felix George", "url": "https://felixgeo90.com/", "jobTitle": "Technical Lead – Critical Infrastructure"}, "mainEntityOfPage": "https://felixgeo90.com/insights/data-center-pue-energy-overhead/", "image": "https://felixgeo90.com/assets/og-image.jpg", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Data center cooling series"}, "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://felixgeo90.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "What Is PUE? Data Center Energy Overhead Explained", "item": "https://felixgeo90.com/insights/data-center-pue-energy-overhead/"}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../../insights/">Insights</a><a href="../../#tools">Engineering tools</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<article class="post-art">
+<div class="wrap narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Part 1</nav>
+  <div class="eyebrow">EFFICIENCY · PUE · PART 1 OF 5</div>
+  <h1>Your data center probably spends more energy fighting heat than you think</h1>
+  <div class="byline"><img src="../../assets/felix-george.jpg" alt=""><div><b>Felix George</b><span>Technical Lead – Critical Infrastructure · <time datetime="2026-12-10">10 December 2026</time></span></div></div>
+  <div class="prose"><p class="intro">The industry measure for this is PUE: total facility power divided by IT power. A PUE of 1.0 would mean every watt goes to compute.</p>
+<h2>Where the industry stands</h2>
+<p>Uptime Institute's 2025 survey put the global average at 1.54, and it has barely moved for six years. Google reports 1.09 across its fleet (trailing twelve months, Q2 2026).</p>
+<p>Put simply: for every 1 kW of IT load, the average site spends about 0.54 kW on overhead. Google spends about 0.09 kW.</p>
+<h2>Where the overhead goes</h2>
+<p>In most facilities, the biggest share of that overhead is cooling: chillers, fans, pumps, and cold air that gets made and then wasted.</p>
+<h2>How the gap gets closed</h2>
+<p>The gap isn't closed by one big purchase. It's closed by a lot of boring, measurable decisions about airflow, temperature and controls. This series goes through them one piece at a time:</p>
+<ul><li><a href="../hot-cold-aisle-containment/">Containment</a></li><li><a href="../ashrae-server-inlet-temperature-setpoints/">Setpoints</a></li><li><a href="../free-cooling-economizers-gulf/">Free cooling</a></li><li><a href="../liquid-cooling-ai-racks/">Liquid cooling</a></li></ul>
+<p><b>Do you know the PUE of the facility you work in?</b> If not, the calculator below is a good place to start.</p></div>
+  <a class="card toolcta" href="../../tools/pue/"><span class="tag">TRY THE TOOL</span><b>PUE calculator →</b><span>Work out your PUE, DCiE, annual energy, cost and CO₂.</span></a>
+  <p class="orig">First published as a <a href="https://www.linkedin.com/feed/update/urn:li:activity:7536701982506475521/" target="_blank" rel="noopener">LinkedIn post</a>. Join the discussion there.</p>
+  <div class="pn"><span></span><a class="card" href="../hot-cold-aisle-containment/" style="padding:20px 22px;text-align:right"><span class="tag">PART 2 →</span><b style="display:block;font-family:var(--display);font-size:17px;margin-top:4px">The cheapest cooling upgrade in most data halls costs less than a server</b></a></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="../../insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214c" defer></script>
+</body>
+</html>

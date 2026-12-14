@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJFJDZ56"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>Rack Heat Load Calculator: kW to BTU/h, Tons & CFM | Felix George</title>
+<meta name="description" content="Free data center heat load calculator. Convert rack kW to BTU/h, refrigeration tons and airflow (CFM, m³/h), and size N+1 or 2N cooling units.">
+<link rel="canonical" href="https://felixgeo90.com/tools/rack-heat-load/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="Rack Heat Load Calculator: kW to BTU/h, Tons & CFM | Felix George"><meta property="og:description" content="Free data center heat load calculator. Convert rack kW to BTU/h, refrigeration tons and airflow (CFM, m³/h), and size N+1 or 2N cooling units.">
+<meta property="og:url" content="https://felixgeo90.com/tools/rack-heat-load/"><meta property="og:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214d">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rack heat load calculator", "url": "https://felixgeo90.com/tools/rack-heat-load/", "description": "Free data center heat load calculator. Convert rack kW to BTU/h, refrigeration tons and airflow (CFM, m³/h), and size N+1 or 2N cooling units.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Felix George", "url": "https://felixgeo90.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://felixgeo90.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Rack heat load calculator", "item": "https://felixgeo90.com/tools/rack-heat-load/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert kW to BTU/h?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 3,412. A 10 kW rack produces about 34,100 BTU/h of heat, because nearly all IT power becomes heat."}}, {"@type": "Question", "name": "How many kW is one refrigeration ton?", "acceptedAnswer": {"@type": "Answer", "text": "One ton of refrigeration (TR) is 12,000 BTU/h, or about 3.517 kW of heat removal."}}, {"@type": "Question", "name": "How much airflow does a rack need?", "acceptedAnswer": {"@type": "Answer", "text": "Airflow in CFM is roughly BTU/h divided by 1.08 × ΔT in °F. A 10 kW rack with a 12 °C (21.6 °F) temperature rise needs about 1,460 CFM."}}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../#expertise">Expertise</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../cctv-storage/">CCTV storage</a><a href="../pue/">PUE</a><a href="../ups-runtime/">UPS runtime</a><a href="../rack-heat-load/">Heat load</a><a href="../generator-sizing/">Generator</a><a href="../cable-tray-fill/">Tray fill</a><a href="../tier-checklist/">Tier checklist</a><a href="../../insights/">Insights</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<section class="tool-hero"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#tools">Tools</a> / Heat load</nav>
+  <div class="eyebrow">TOOL 04 · COOLING</div>
+  <h1>Rack heat load calculator</h1>
+  <p class="lead" style="margin-top:16px">Turn rack power into heat load, BTU/h, refrigeration tons and the airflow your cooling has to move, then size the cooling units with redundancy.</p>
+  <div class="tabs"><a href="../cctv-storage/">CCTV storage</a><a href="../pue/">PUE</a><a href="../ups-runtime/">UPS runtime</a><a href="../rack-heat-load/" class="on" aria-current="page">Heat load</a><a href="../generator-sizing/">Generator</a><a href="../cable-tray-fill/">Tray fill</a><a href="../tier-checklist/">Tier checklist</a></div>
+</div></section>
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>IT load</h2>
+      <p class="sub">Almost all IT power ends up as heat in the room.</p>
+      <div class="row2">
+        <div class="f"><label for="racks">Number of racks</label><input type="number" id="racks" min="1" value="20"></div>
+        <div class="f"><label for="kw">Design kW per rack</label><input type="number" id="kw" min="0.1" step="0.1" value="8"></div>
+      </div>
+      <div class="f"><label for="util">Expected utilisation <output id="utilv"></output></label><input type="range" id="util" min="20" max="100" step="5" value="80"><small>Average draw as a share of the design kW. Use 100% for worst-case design.</small></div>
+      <div class="row2">
+        <div class="f"><label for="other">Other heat in room, kW</label><input type="number" id="other" min="0" step="0.5" value="4"><small>Lighting, people, UPS or PDU losses in the room.</small></div>
+        <div class="f"><label for="margin">Design margin %</label><input type="number" id="margin" min="0" max="100" value="15"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Airflow &amp; cooling units</h2>
+      <p class="sub">Size the air side and the number of cooling units.</p>
+      <div class="f"><label for="dt">Air ΔT across IT <output id="dtv"></output></label><input type="range" id="dt" min="6" max="20" step="1" value="12"><small>Typical server ΔT is 10–15 °C. Containment lets you design for a higher ΔT.</small></div>
+      <div class="row2">
+        <div class="f"><label for="unit">Cooling unit capacity, kW</label><input type="number" id="unit" min="1" value="100"></div>
+        <div class="f"><label>Redundancy</label><div class="seg" id="red"><button data-v="0">N</button><button data-v="1" class="on">N+1</button><button data-v="2">N+2</button><button data-v="9">2N</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub" id="sum"></p>
+      <div class="kpi">
+        <div class="hero-k"><b id="kkw">0 kW</b><span>Total heat load to remove (incl. margin)</span></div>
+        <div><b id="kbtu">0</b><span>BTU/h</span></div>
+        <div><b id="ktr">0</b><span>Refrigeration tons (TR)</span></div>
+        <div><b id="kcfm">0</b><span>Airflow, CFM</span></div>
+        <div><b id="kcmh">0</b><span>Airflow, m³/h</span></div>
+        <div><b id="kunits">0</b><span id="kunitsl">Cooling units</span></div>
+        <div><b id="kdens">0</b><span>Average kW per rack</span></div>
+      </div>
+      <div style="font-weight:600;font-size:14px">Heat sources</div>
+      <div class="bars" id="bars"></div>
+      <div class="note" id="dens"></div>
+      <div class="note"><b>How this is calculated.</b> Heat (kW) = racks × kW × utilisation + other heat, plus margin. 1 kW = 3,412 BTU/h; 1 TR = 3.517 kW. Airflow CFM = BTU/h ÷ (1.08 × ΔT °F), a sea-level sensible-heat approximation. Cooling units = ceil(load ÷ unit capacity) plus redundancy.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  let red=1;
+  function calc(){
+    const it=v('racks')*v('kw')*v('util')/100,oth=v('other'),base=it+oth,load=base*(1+v('margin')/100),btu=load*3412.14,tr=load/3.51685,dtF=v('dt')*1.8,cfm=btu/(1.08*dtF);
+    const need=Math.max(1,Math.ceil(load/Math.max(1,v('unit')))),units=red===9?need*2:need+red;
+    $('#utilv').textContent=v('util')+'%';$('#dtv').textContent=v('dt')+' °C ('+f(dtF,1)+' °F)';
+    $('#kkw').textContent=f(load,1)+' kW';$('#kbtu').textContent=f(btu);$('#ktr').textContent=f(tr,1);$('#kcfm').textContent=f(cfm);$('#kcmh').textContent=f(cfm*1.699);
+    $('#kunits').textContent=units;$('#kunitsl').textContent=`${f(v('unit'))} kW units (${need} needed + ${red===9?need+' for 2N':red+' spare'})`;
+    const avg=it/Math.max(1,v('racks'));$('#kdens').textContent=f(avg,1);
+    $('#sum').textContent=`${v('racks')} racks × ${v('kw')} kW at ${v('util')}% · ΔT ${v('dt')} °C`;
+    const parts=[['IT equipment',it,'#0F766E'],['Other heat',oth,'#94A3B8'],['Design margin',load-base,'#F59E0B']];
+    $('#bars').innerHTML=parts.map(([n,x,c])=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${x/load*100}%;background:${c}"></i></div><span>${f(x,1)} kW</span></div>`).join('');
+    const d=v('kw');$('#dens').innerHTML=d<=10?`<b>${d} kW per rack</b> is typical air-cooled density; perimeter CRAH or in-row units with containment work well.`:d<=25?`<b>${d} kW per rack</b> is high density for air. Plan containment, in-row or rear-door cooling, and check the airflow per rack.`:`<b>${d} kW per rack</b> is beyond comfortable air cooling. Look at rear-door heat exchangers or direct-to-chip liquid cooling.`;
+  }
+  document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',calc));
+  document.querySelectorAll('#red button').forEach(b=>b.onclick=()=>{red=+b.dataset.v;document.querySelectorAll('#red button').forEach(z=>z.classList.toggle('on',z===b));calc();});
+  calc();
+})();
+</script>
+
+<section class="wrap" style="padding:20px 24px 60px">
+  <h2 style="font-size:32px;margin-bottom:20px">Frequently asked questions</h2>
+  <div class="grid" style="gap:12px"><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">How do I convert kW to BTU/h?</summary><p style="margin:10px 0 0">Multiply by 3,412. A 10 kW rack produces about 34,100 BTU/h of heat, because nearly all IT power becomes heat.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">How many kW is one refrigeration ton?</summary><p style="margin:10px 0 0">One ton of refrigeration (TR) is 12,000 BTU/h, or about 3.517 kW of heat removal.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">How much airflow does a rack need?</summary><p style="margin:10px 0 0">Airflow in CFM is roughly BTU/h divided by 1.08 × ΔT in °F. A 10 kW rack with a 12 °C (21.6 °F) temperature rise needs about 1,460 CFM.</p></details></div>
+  <div class="card" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:16px;align-items:center"><img src="../../assets/felix-george.jpg" alt="Felix George" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b style="font-family:var(--display);font-size:20px">Built by Felix George</b><p style="margin:2px 0 0">Technical Lead – Critical Infrastructure · RCDD · ATD · PMP · CPP</p></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="https://wa.me/97450956455">Discuss your project</a><a class="btn ghost" href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214d" defer></script>
+<script src="../../assets/share.js?v=20261214d" defer></script>
+</body>
+</html>

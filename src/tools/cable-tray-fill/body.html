@@ -1,0 +1,76 @@
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>Tray</h2>
+      <p class="sub">Inside usable width and loading depth.</p>
+      <div class="row2">
+        <div class="f"><label for="w">Width, mm</label><select id="w"><option>100</option><option>150</option><option>200</option><option selected>300</option><option>450</option><option>600</option><option>750</option><option>900</option></select></div>
+        <div class="f"><label for="d">Loading depth, mm</label><select id="d"><option>50</option><option>75</option><option selected>100</option><option>150</option></select></div>
+      </div>
+      <div class="f" style="margin:0"><label for="lim">Maximum fill <output id="limv"></output></label><input type="range" id="lim" min="20" max="60" step="5" value="40"><small>Many project specs cap tray fill at 40–50%. Use your spec's limit.</small></div>
+    </div>
+    <div class="panel">
+      <h2>Cables</h2>
+      <p class="sub">Pick a cable type or enter its outside diameter.</p>
+      <div class="groups" id="cl" data-noshare></div>
+      <button class="add" id="addc">+ Add cable type</button>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub" id="sum"></p>
+      <div class="kpi">
+        <div class="hero-k"><b id="kfill">0%</b><span id="kfilll">Tray fill</span></div>
+        <div><b id="kcab">0</b><span>Cables in tray</span></div>
+        <div><b id="karea">0</b><span>Cable area, mm²</span></div>
+        <div><b id="kspare">0</b><span id="ksparel">More Cat6A cables before the limit</span></div>
+        <div><b id="kmin">0</b><span>Minimum tray width at this depth, mm</span></div>
+      </div>
+      <div style="font-weight:600;font-size:14px">Cross-section <span style="font-weight:400;color:var(--mute)">(illustrative)</span></div>
+      <div class="chartbox"><canvas id="cv" style="height:180px" role="img" aria-label="Tray cross-section"></canvas></div>
+      <div style="height:12px;border-radius:6px;background:var(--bg2);margin:14px 0 6px;position:relative;overflow:hidden"><i id="fbar" style="display:block;height:100%;border-radius:6px;transition:width .5s,background .3s"></i><i id="lbar" style="position:absolute;top:0;bottom:0;width:2px;background:#0B1220"></i></div>
+      <p id="msg" style="margin:4px 0 0;font-size:14px"></p>
+      <div class="note"><b>How this is calculated.</b> Fill % = Σ (count × π × OD² ÷ 4) ÷ (width × loading depth). Cable diameters are typical values; use the datasheet OD for your cable. This checks area fill only. Also check weight loading, bend radius, segregation between power and data, and your project specification.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  const T={cat6:['Cat6 U/UTP',6.2],cat6a:['Cat6A U/UTP',7.5],cat6af:['Cat6A F/FTP',7.8],om4:['Fibre 24-core OM4',8.0],os2:['Fibre 12-core OS2',6.5],coax:['RG6 coax',6.9],p25:['Power 3C × 2.5 mm²',11.5],p6:['Power 4C × 6 mm²',16.5],p16:['Power 4C × 16 mm²',22.0],cus:['Custom',10]};
+  const COL=['#0F766E','#F59E0B','#3B82F6','#A855F7','#EF4444','#14B8A6'];
+  let rows=[{t:'cat6a',n:120,od:7.5},{t:'om4',n:12,od:8.0}];
+  window.__extraState=q=>q.set('c',rows.map(r=>`${r.t}:${r.n}:${r.od}`).join(','));
+  window.__applyState=q=>{const c=q.get('c');if(!c)return;const r=c.split(',').map(s=>{const[t,n,od]=s.split(':');return{t:T[t]?t:'cus',n:+n||0,od:+od||T[t]?.[1]||10};});if(r.length){rows=r;draw();}};
+  function draw(){
+    $('#cl').innerHTML=rows.map((r,i)=>`<div class="g" data-i="${i}"><button class="rm" data-rm="${i}" aria-label="Remove cable type">×</button><div class="gt"><span style="font-family:var(--body);color:var(--ink);font-weight:600"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COL[i%6]};margin-right:8px"></i>Cable ${i+1}</span><span></span></div>
+      <div class="f"><label>Type</label><select data-k="t">${Object.entries(T).map(([k,x])=>`<option value="${k}"${k==r.t?' selected':''}>${x[0]}${k!=='cus'?' · '+x[1]+' mm':''}</option>`).join('')}</select></div>
+      <div class="row2"><div class="f" style="margin:0"><label>Quantity</label><input type="number" min="0" data-k="n" value="${r.n}"></div><div class="f" style="margin:0"><label>Outside diameter, mm</label><input type="number" min="1" step="0.1" data-k="od" value="${r.od}"></div></div></div>`).join('');
+    calc();
+  }
+  $('#cl').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=+e.target.closest('.g').dataset.i;if(k==='t'){rows[i].t=e.target.value;if(e.target.value!=='cus')rows[i].od=T[e.target.value][1];draw();}else{rows[i][k]=+e.target.value;calc();}});
+  $('#cl').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!==undefined&&rows.length>1){rows.splice(+i,1);draw();}});
+  $('#addc').onclick=()=>{rows.push({t:'cat6',n:24,od:6.2});draw();};
+  function calc(){
+    const W=v('w'),D=v('d'),lim=v('lim'),cap=W*D;let area=0,n=0;rows.forEach(r=>{area+=r.n*Math.PI*r.od*r.od/4;n+=r.n;});
+    const fill=area/cap*100,ok=fill<=lim;$('#limv').textContent=lim+'%';
+    $('#kfill').textContent=f(fill,1)+'%';$('#kfilll').textContent=`Tray fill · limit ${lim}%`;$('#kcab').textContent=f(n);$('#karea').textContent=f(area);
+    const a6=Math.PI*7.5*7.5/4,spare=Math.floor((cap*lim/100-area)/a6);$('#kspare').textContent=spare>=0?f(spare):'0';
+    $('#kmin').textContent=f(Math.ceil(area/(D*lim/100)));
+    $('#sum').textContent=`${W} × ${D} mm tray · ${f(cap)} mm² · ${n} cables`;
+    const fb=$('#fbar');fb.style.width=Math.min(100,fill)+'%';fb.style.background=ok?(fill>lim*0.85?'#F59E0B':'#0F766E'):'#DC2626';$('#lbar').style.left=lim+'%';
+    const m=$('#msg');m.className=ok?'':'warn';m.style.color=ok?'var(--teal)':'';m.textContent=ok?(fill>lim*0.85?'Within the limit, but close. Leave room for future cables.':'Within the fill limit, with room to grow.'):`Over the ${lim}% limit. Use a wider or deeper tray, or split the cables across two trays.`;
+    // cross-section
+    const c=$('#cv'),dpr=devicePixelRatio||1,Wc=c.clientWidth,Hc=180;c.width=Wc*dpr;c.height=Hc*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,Wc,Hc);
+    const sc=Math.min((Wc-30)/W,(Hc-30)/(D*1.15)),tw=W*sc,td=D*sc,ox=(Wc-tw)/2,oy=Hc-12;
+    x.strokeStyle='#0B1220';x.lineWidth=3;x.beginPath();x.moveTo(ox,oy-td*1.12);x.lineTo(ox,oy);x.lineTo(ox+tw,oy);x.lineTo(ox+tw,oy-td*1.12);x.stroke();
+    x.setLineDash([5,4]);x.strokeStyle='#94A3B8';x.lineWidth=1;x.beginPath();x.moveTo(ox,oy-td);x.lineTo(ox+tw,oy-td);x.stroke();x.setLineDash([]);
+    const list=[];rows.forEach((r,i)=>{for(let k=0;k<Math.min(r.n,1500);k++)list.push([r.od,COL[i%6]]);});list.sort((a,b)=>b[0]-a[0]);
+    let cx=0,cy=0,rowH=0;const effW=W;
+    for(const [od,col] of list){ if(cx+od>effW){cx=0;cy+=rowH*0.87;rowH=0;} const px=ox+(cx+od/2)*sc,py=oy-(cy+od/2)*sc; if(py-od/2*sc<oy-td*1.12-2)break; x.fillStyle=col;x.globalAlpha=.85;x.beginPath();x.arc(px,py,Math.max(1,od/2*sc-0.4),0,7);x.fill();x.globalAlpha=1;cx+=od;rowH=Math.max(rowH,od);}
+  }
+  document.querySelectorAll('#w,#d,#lim').forEach(e=>e.addEventListener('input',calc));addEventListener('resize',calc);
+  draw();
+})();
+</script>

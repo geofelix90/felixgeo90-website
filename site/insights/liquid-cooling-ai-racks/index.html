@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJFJDZ56"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>Liquid Cooling for AI Racks: Direct-to-Chip vs Immersion | Felix George</title>
+<meta name="description" content="AI racks now exceed 100 kW. Why liquid carries heat far better than air, direct-to-chip vs immersion cooling, warm-water benefits and the risks to plan for.">
+<link rel="canonical" href="https://felixgeo90.com/insights/liquid-cooling-ai-racks/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="Liquid Cooling for AI Racks: Direct-to-Chip vs Immersion | Felix George"><meta property="og:description" content="AI racks now exceed 100 kW. Why liquid carries heat far better than air, direct-to-chip vs immersion cooling, warm-water benefits and the risks to plan for.">
+<meta property="og:url" content="https://felixgeo90.com/insights/liquid-cooling-ai-racks/"><meta property="og:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="author" content="Felix George">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214c">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Air cooling is running out of road, and AI racks are the reason", "description": "AI racks now exceed 100 kW. Why liquid carries heat far better than air, direct-to-chip vs immersion cooling, warm-water benefits and the risks to plan for.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "@id": "https://felixgeo90.com/#person", "name": "Felix George", "url": "https://felixgeo90.com/", "jobTitle": "Technical Lead – Critical Infrastructure"}, "publisher": {"@type": "Person", "@id": "https://felixgeo90.com/#person", "name": "Felix George", "url": "https://felixgeo90.com/", "jobTitle": "Technical Lead – Critical Infrastructure"}, "mainEntityOfPage": "https://felixgeo90.com/insights/liquid-cooling-ai-racks/", "image": "https://felixgeo90.com/assets/og-image.jpg", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Data center cooling series"}, "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://felixgeo90.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "Liquid Cooling for AI Racks: Direct-to-Chip vs Immersion", "item": "https://felixgeo90.com/insights/liquid-cooling-ai-racks/"}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../../insights/">Insights</a><a href="../../#tools">Engineering tools</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<article class="post-art">
+<div class="wrap narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Part 5</nav>
+  <div class="eyebrow">AI · LIQUID COOLING · PART 5 OF 5</div>
+  <h1>Air cooling is running out of road, and AI racks are the reason</h1>
+  <div class="byline"><img src="../../assets/felix-george.jpg" alt=""><div><b>Felix George</b><span>Technical Lead – Critical Infrastructure · <time datetime="2026-12-14">14 December 2026</time></span></div></div>
+  <div class="prose"><p class="intro">Not long ago, 5 to 10 kW per rack was normal. Some current AI racks are designed for well over 100 kW. Moving that much heat with air takes enormous airflow and loud, power-hungry fans.</p>
+<h2>Why liquid</h2>
+<p>Liquid simply carries heat better. Per unit of volume, water holds roughly 3,500 times more heat than air for the same temperature rise.</p>
+<h2>The two main approaches</h2>
+<h3>Direct-to-chip (cold plates)</h3>
+<p>Coolant flows through plates mounted on the CPUs and GPUs. Most of the heat is captured at the source; the rest is still handled by air. It fits a fairly standard rack, and it's where most AI deployments are heading.</p>
+<h3>Immersion</h3>
+<p>Whole servers sit in a tank of dielectric fluid. Nearly all the heat is captured and the server fans disappear, but it needs different racks, handling and maintenance routines.</p>
+<h2>An underrated bonus</h2>
+<p>Liquid systems can run on warm water. That means more <a href="../free-cooling-economizers-gulf/">free cooling</a> hours and heat that's warm enough to reuse.</p>
+<h2>It isn't all upside</h2>
+<p>Leak risk, fluid management, new skills for the ops team, and mixed air and liquid halls for years to come.</p>
+<p><b>Is your team running liquid cooling yet, or still planning?</b></p></div>
+  <a class="card toolcta" href="../../tools/rack-heat-load/"><span class="tag">TRY THE TOOL</span><b>Rack heat load calculator →</b><span>See how rack density changes heat load and airflow.</span></a>
+  <p class="orig">First published as a <a href="https://www.linkedin.com/feed/update/urn:li:activity:7538151443187326976/" target="_blank" rel="noopener">LinkedIn post</a>. Join the discussion there.</p>
+  <div class="pn"><a class="card" href="../free-cooling-economizers-gulf/" style="padding:20px 22px"><span class="tag">← PART 4</span><b style="display:block;font-family:var(--display);font-size:17px;margin-top:4px">Free cooling isn’t only for cold countries</b></a></div>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="../../insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214c" defer></script>
+</body>
+</html>

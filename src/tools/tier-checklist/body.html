@@ -1,0 +1,59 @@
+<div class="calc wrap">
+  <div>
+    <div class="panel" id="qs"></div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub">The site's Tier is set by its weakest system.</p>
+      <div class="kpi"><div class="hero-k"><b id="ktier">Tier —</b><span id="ktierl">Indicative site Tier</span></div></div>
+      <div id="sys" class="bars"></div>
+      <div style="font-weight:600;font-size:14px;margin-top:14px" id="gapt">Gaps to the next Tier</div>
+      <ul id="gaps" style="margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--ink2)"></ul>
+      <div class="note"><b>Self-assessment only.</b> This checklist follows the published Uptime Institute Tier concepts (Tier I Basic Capacity, II Redundant Capacity, III Concurrently Maintainable, IV Fault Tolerant). It is not a Tier Certification, which only Uptime Institute can award after reviewing design documents and the built facility.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const Q=[
+    ['Power','p1',1,'Dedicated UPS protects the IT load'],
+    ['Power','p2',1,'Engine generator(s) sized for the full site load'],
+    ['Power','p3',2,'UPS modules have redundant capacity (N+1 or better)'],
+    ['Power','p4',2,'Generators have redundant capacity (N+1 or better)'],
+    ['Power','p5',3,'Two independent distribution paths (A and B) to the IT load'],
+    ['Power','p6',3,'IT is dual-corded, or single-corded IT is on transfer switches'],
+    ['Power','p7',3,'Any UPS, switchboard or path can be shut down for maintenance without an IT outage'],
+    ['Power','p8',4,'Both paths are active at once, so a single failure does not affect IT (2N)'],
+    ['Power','p9',4,'A and B equipment is compartmentalized (separate rooms, fire separation)'],
+    ['Cooling','c1',1,'Dedicated cooling for the IT space'],
+    ['Cooling','c2',2,'Cooling units (CRAH/CRAC) have redundant capacity (N+1)'],
+    ['Cooling','c3',2,'Chillers, pumps and heat rejection have redundant capacity (N+1)'],
+    ['Cooling','c4',3,'Dual piping paths and valves let any unit, pipe or valve be isolated without losing cooling'],
+    ['Cooling','c5',4,'Cooling paths are fault tolerant: a single failure or leak does not interrupt cooling'],
+    ['Cooling','c6',4,'Continuous cooling holds temperature during a utility-to-generator transfer'],
+    ['Fuel','f1',1,'At least 12 hours of on-site fuel storage'],
+    ['Fuel','f2',2,'Redundant fuel pumps and day tanks'],
+    ['Fuel','f3',3,'Fuel supply can be maintained (tanks, pumps, piping) without stopping the generators'],
+    ['Fuel','f4',4,'Fuel system is fault tolerant and compartmentalized for each side'],
+  ];
+  const SYS=['Power','Cooling','Fuel'],R=['','I','II','III','IV'],NAMES={1:'Basic Capacity',2:'Redundant Capacity',3:'Concurrently Maintainable',4:'Fault Tolerant'};
+  const qs=document.getElementById('qs');
+  qs.innerHTML='<h2>Tier gap checklist</h2><p class="sub">Tick what your site has today.</p><div class="seg" id="preset" style="margin-bottom:18px"><button data-v="0">Clear</button><button data-v="2">Tier II</button><button data-v="3">Tier III</button><button data-v="4">Tier IV</button></div>'+
+    SYS.map(s=>`<div style="font-family:var(--mono);font-size:12px;color:var(--teal);margin:18px 0 6px;letter-spacing:.04em">${s.toUpperCase()}</div>`+Q.filter(q=>q[0]===s).map(q=>`<label style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;min-height:44px;background:#FBFCFD"><input type="checkbox" id="${q[1]}" style="width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none"><span style="font-size:14.5px;line-height:1.45">${q[3]} <small style="font-family:var(--mono);color:var(--mute);white-space:nowrap">· Tier ${R[q[2]]}</small></span></label>`).join('')).join('');
+  function calc(){
+    const has=id=>document.getElementById(id).checked;
+    const lvl={};SYS.forEach(s=>{let L=0;for(let t=1;t<=4;t++){if(Q.filter(q=>q[0]===s&&q[2]<=t).every(q=>has(q[1])))L=t;else break;}lvl[s]=L;});
+    const site=Math.min(...SYS.map(s=>lvl[s]));
+    document.getElementById('ktier').textContent=site?'Tier '+R[site]:'Below Tier I';
+    document.getElementById('ktierl').textContent=site?`${NAMES[site]} · indicative site Tier`:'Basic Tier I items are missing';
+    document.getElementById('sys').innerHTML=SYS.map(s=>`<div class="b"><span>${s}</span><div class="t"><i style="width:${lvl[s]/4*100}%;background:${lvl[s]===site?'#F59E0B':'#0F766E'}"></i></div><span>${lvl[s]?'Tier '+R[lvl[s]]:'—'}</span></div>`).join('');
+    const next=site+1,gaps=next<=4?Q.filter(q=>q[2]<=next&&!has(q[1])):[];
+    document.getElementById('gapt').textContent=next<=4?`Gaps to Tier ${R[next]} (${NAMES[next]})`:'No gaps: all Tier IV items ticked';
+    document.getElementById('gaps').innerHTML=gaps.map(q=>`<li style="margin-bottom:6px"><b style="color:var(--ink)">${q[0]}:</b> ${q[3]}</li>`).join('');
+  }
+  qs.addEventListener('change',calc);qs.addEventListener('input',calc);
+  document.querySelectorAll('#preset button').forEach(b=>b.onclick=()=>{const t=+b.dataset.v;Q.forEach(q=>document.getElementById(q[1]).checked=q[2]<=t&&t>0);document.querySelectorAll('#preset button').forEach(z=>z.classList.toggle('on',z===b));calc();});
+  document.querySelector('#preset button[data-v="3"]').click();
+})();
+</script>

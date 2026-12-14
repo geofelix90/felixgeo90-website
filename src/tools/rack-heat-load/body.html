@@ -1,0 +1,66 @@
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>IT load</h2>
+      <p class="sub">Almost all IT power ends up as heat in the room.</p>
+      <div class="row2">
+        <div class="f"><label for="racks">Number of racks</label><input type="number" id="racks" min="1" value="20"></div>
+        <div class="f"><label for="kw">Design kW per rack</label><input type="number" id="kw" min="0.1" step="0.1" value="8"></div>
+      </div>
+      <div class="f"><label for="util">Expected utilisation <output id="utilv"></output></label><input type="range" id="util" min="20" max="100" step="5" value="80"><small>Average draw as a share of the design kW. Use 100% for worst-case design.</small></div>
+      <div class="row2">
+        <div class="f"><label for="other">Other heat in room, kW</label><input type="number" id="other" min="0" step="0.5" value="4"><small>Lighting, people, UPS or PDU losses in the room.</small></div>
+        <div class="f"><label for="margin">Design margin %</label><input type="number" id="margin" min="0" max="100" value="15"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Airflow &amp; cooling units</h2>
+      <p class="sub">Size the air side and the number of cooling units.</p>
+      <div class="f"><label for="dt">Air ΔT across IT <output id="dtv"></output></label><input type="range" id="dt" min="6" max="20" step="1" value="12"><small>Typical server ΔT is 10–15 °C. Containment lets you design for a higher ΔT.</small></div>
+      <div class="row2">
+        <div class="f"><label for="unit">Cooling unit capacity, kW</label><input type="number" id="unit" min="1" value="100"></div>
+        <div class="f"><label>Redundancy</label><div class="seg" id="red"><button data-v="0">N</button><button data-v="1" class="on">N+1</button><button data-v="2">N+2</button><button data-v="9">2N</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub" id="sum"></p>
+      <div class="kpi">
+        <div class="hero-k"><b id="kkw">0 kW</b><span>Total heat load to remove (incl. margin)</span></div>
+        <div><b id="kbtu">0</b><span>BTU/h</span></div>
+        <div><b id="ktr">0</b><span>Refrigeration tons (TR)</span></div>
+        <div><b id="kcfm">0</b><span>Airflow, CFM</span></div>
+        <div><b id="kcmh">0</b><span>Airflow, m³/h</span></div>
+        <div><b id="kunits">0</b><span id="kunitsl">Cooling units</span></div>
+        <div><b id="kdens">0</b><span>Average kW per rack</span></div>
+      </div>
+      <div style="font-weight:600;font-size:14px">Heat sources</div>
+      <div class="bars" id="bars"></div>
+      <div class="note" id="dens"></div>
+      <div class="note"><b>How this is calculated.</b> Heat (kW) = racks × kW × utilisation + other heat, plus margin. 1 kW = 3,412 BTU/h; 1 TR = 3.517 kW. Airflow CFM = BTU/h ÷ (1.08 × ΔT °F), a sea-level sensible-heat approximation. Cooling units = ceil(load ÷ unit capacity) plus redundancy.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  let red=1;
+  function calc(){
+    const it=v('racks')*v('kw')*v('util')/100,oth=v('other'),base=it+oth,load=base*(1+v('margin')/100),btu=load*3412.14,tr=load/3.51685,dtF=v('dt')*1.8,cfm=btu/(1.08*dtF);
+    const need=Math.max(1,Math.ceil(load/Math.max(1,v('unit')))),units=red===9?need*2:need+red;
+    $('#utilv').textContent=v('util')+'%';$('#dtv').textContent=v('dt')+' °C ('+f(dtF,1)+' °F)';
+    $('#kkw').textContent=f(load,1)+' kW';$('#kbtu').textContent=f(btu);$('#ktr').textContent=f(tr,1);$('#kcfm').textContent=f(cfm);$('#kcmh').textContent=f(cfm*1.699);
+    $('#kunits').textContent=units;$('#kunitsl').textContent=`${f(v('unit'))} kW units (${need} needed + ${red===9?need+' for 2N':red+' spare'})`;
+    const avg=it/Math.max(1,v('racks'));$('#kdens').textContent=f(avg,1);
+    $('#sum').textContent=`${v('racks')} racks × ${v('kw')} kW at ${v('util')}% · ΔT ${v('dt')} °C`;
+    const parts=[['IT equipment',it,'#0F766E'],['Other heat',oth,'#94A3B8'],['Design margin',load-base,'#F59E0B']];
+    $('#bars').innerHTML=parts.map(([n,x,c])=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${x/load*100}%;background:${c}"></i></div><span>${f(x,1)} kW</span></div>`).join('');
+    const d=v('kw');$('#dens').innerHTML=d<=10?`<b>${d} kW per rack</b> is typical air-cooled density; perimeter CRAH or in-row units with containment work well.`:d<=25?`<b>${d} kW per rack</b> is high density for air. Plan containment, in-row or rear-door cooling, and check the airflow per rack.`:`<b>${d} kW per rack</b> is beyond comfortable air cooling. Look at rear-door heat exchangers or direct-to-chip liquid cooling.`;
+  }
+  document.querySelectorAll('.calc input').forEach(e=>e.addEventListener('input',calc));
+  document.querySelectorAll('#red button').forEach(b=>b.onclick=()=>{red=+b.dataset.v;document.querySelectorAll('#red button').forEach(z=>z.classList.toggle('on',z===b));calc();});
+  calc();
+})();
+</script>
