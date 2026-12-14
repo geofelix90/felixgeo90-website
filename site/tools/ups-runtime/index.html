@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>UPS Load & Battery Runtime Calculator (VRLA / Li-ion) | Felix George</title>
+<meta name="description" content="Free UPS load and battery runtime calculator. Check UPS loading and estimate runtime for VRLA or lithium-ion battery strings with a runtime-vs-load curve.">
+<link rel="canonical" href="https://felixgeo90.com/tools/ups-runtime/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="UPS Load & Battery Runtime Calculator (VRLA / Li-ion) | Felix George"><meta property="og:description" content="Free UPS load and battery runtime calculator. Check UPS loading and estimate runtime for VRLA or lithium-ion battery strings with a runtime-vs-load curve.">
+<meta property="og:url" content="https://felixgeo90.com/tools/ups-runtime/"><meta property="og:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214b">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ups load & runtime calculator", "url": "https://felixgeo90.com/tools/ups-runtime/", "description": "Free UPS load and battery runtime calculator. Check UPS loading and estimate runtime for VRLA or lithium-ion battery strings with a runtime-vs-load curve.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Felix George", "url": "https://felixgeo90.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://felixgeo90.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Ups load & runtime calculator", "item": "https://felixgeo90.com/tools/ups-runtime/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is UPS battery runtime calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Battery current is the load divided by inverter efficiency and DC bus voltage. Runtime then follows the battery’s discharge curve; this tool approximates it with Peukert’s law."}}, {"@type": "Question", "name": "What UPS load percentage is recommended?", "acceptedAnswer": {"@type": "Answer", "text": "Many designs keep normal UPS load at or below about 80% to leave headroom for growth, inrush and redundancy schemes such as N+1 or 2N."}}, {"@type": "Question", "name": "Why use an aging factor?", "acceptedAnswer": {"@type": "Answer", "text": "Battery capacity falls over its life. Sizing with an 80% factor makes sure the bank still meets the runtime at end of life."}}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../#expertise">Expertise</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../cctv-storage/">CCTV storage calculator</a><a href="../pue/">PUE calculator</a><a href="../ups-runtime/">UPS runtime calculator</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<section class="tool-hero"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#tools">Tools</a> / UPS runtime</nav>
+  <div class="eyebrow">TOOL 03 · CRITICAL POWER</div>
+  <h1>UPS load &amp; runtime calculator</h1>
+  <p class="lead" style="margin-top:16px">Check how loaded your UPS is and estimate how long the batteries will carry the critical load, for VRLA or lithium-ion strings.</p>
+  <div class="tabs"><a href="../cctv-storage/">CCTV storage</a><a href="../pue/">PUE</a><a href="../ups-runtime/" class="on" aria-current="page">UPS runtime</a></div>
+</div></section>
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>UPS &amp; load</h2>
+      <p class="sub">Critical load supported by the UPS output.</p>
+      <div class="row2">
+        <div class="f"><label for="kva">UPS rating, kVA</label><input type="number" id="kva" min="1" value="200"></div>
+        <div class="f"><label>Output power factor</label><div class="seg" id="pf"><button data-v="1" class="on">1.0</button><button data-v="0.9">0.9</button><button data-v="0.8">0.8</button></div></div>
+      </div>
+      <div class="f"><label for="load">Critical load <output id="loadv"></output></label><input type="range" id="load" min="1" max="200" step="1" value="120"></div>
+      <div class="f" style="margin:0"><label for="eff">Inverter efficiency on battery <output id="effv"></output></label><input type="range" id="eff" min="85" max="99" step="0.5" value="95"></div>
+    </div>
+    <div class="panel">
+      <h2>Battery bank</h2>
+      <p class="sub">Strings of series blocks, in parallel.</p>
+      <div class="f"><label>Chemistry</label><div class="seg" id="chem"><button data-v="vrla" class="on">VRLA lead-acid</button><button data-v="li">Lithium-ion</button></div></div>
+      <div class="row3">
+        <div class="f"><label for="blocks">Blocks / string</label><input type="number" id="blocks" min="1" value="40"></div>
+        <div class="f"><label for="bv">Block volts</label><input type="number" id="bv" min="1" step="0.1" value="12"></div>
+        <div class="f"><label for="ah">Ah / block</label><input type="number" id="ah" min="1" value="100"></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="str">Parallel strings</label><input type="number" id="str" min="1" value="2"></div>
+        <div class="f"><label for="age">Aging factor %</label><input type="number" id="age" min="50" max="100" value="80"></div>
+      </div>
+      <small style="color:var(--mute)">An 80% factor allows for end-of-life capacity, the same as the 1.25 aging factor used in IEEE battery sizing practice.</small>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub" id="sum"></p>
+      <div class="kpi">
+        <div class="hero-k"><b id="rt">0 min</b><span>Estimated runtime at this load</span></div>
+        <div><b id="lp">0%</b><span>UPS load</span></div>
+        <div><b id="cap">0</b><span>UPS capacity, kW</span></div>
+        <div><b id="amp">0</b><span>Current per string, A</span></div>
+        <div><b id="kwh">0</b><span>Stored energy, kWh</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px"><div class="batt" style="flex:1"><i id="battbar" style="width:60%"></i></div></div>
+      <p id="msg" style="margin:6px 0 14px;font-size:14px"></p>
+      <div style="font-weight:600;font-size:14px;margin-top:4px">Runtime targets: 15, 30 and 60 minutes</div>
+      <table class="tbl" id="tgt" style="margin-bottom:18px"></table>
+      <div style="font-weight:600;font-size:14px">Runtime vs load</div>
+      <div class="chartbox"><canvas id="ch" aria-label="Runtime versus load chart" role="img"></canvas></div>
+      <div class="note"><b>Runtime targets</b> show the largest load the current bank can carry for 15, 30 and 60 minutes, and the Ah per block (at your string count) or the number of strings (at your Ah) needed to carry your load for that time. <b>How this is calculated.</b> Battery current = load ÷ efficiency ÷ DC bus voltage. Runtime uses Peukert's law (k = 1.15 VRLA, 1.05 Li-ion, 10-hour rating) with 90% usable depth for Li-ion. Treat it as an estimate and confirm with the manufacturer's constant-power discharge tables.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  let pf=1,chem='vrla';
+  function runtimeMin(loadKW){const eff=v('eff')/100,V=v('blocks')*v('bv'),C=v('ah'),s=Math.max(1,v('str')),k=chem==='vrla'?1.15:1.05,H=10,use=chem==='vrla'?1:0.9,age=v('age')/100;
+    const I=loadKW*1000/eff/V/s; if(I<=0)return 0; return H*Math.pow(C/(I*H),k)*use*age*60;}
+  const fmtT=m=>m>=120?f(m/60,1)+' h':f(m,m<10?1:0)+' min';
+  function calc(){
+    const capKW=v('kva')*pf; const ld=$('#load'); ld.max=Math.max(10,Math.round(capKW*1.25)); const L=Math.min(v('load'),+ld.max);
+    $('#loadv').textContent=f(L)+' kW';$('#effv').textContent=v('eff')+'%';
+    const lp=L/capKW*100,V=v('blocks')*v('bv'),I=L*1000/(v('eff')/100)/V/Math.max(1,v('str')),rt=runtimeMin(L);
+    $('#rt').textContent=fmtT(rt);$('#lp').textContent=f(lp)+'%';$('#cap').textContent=f(capKW);$('#amp').textContent=f(I,1);$('#kwh').textContent=f(V*v('ah')*Math.max(1,v('str'))/1000,1);
+    $('#sum').textContent=`${f(v('kva'))} kVA UPS · ${f(V)} V DC bus · ${v('str')} × ${v('blocks')} blocks of ${v('ah')} Ah`;
+    $('#battbar').style.width=Math.max(4,Math.min(100,rt/30*100))+'%';
+    const m=$('#msg');
+    if(lp>100){m.className='warn';m.textContent='Overloaded: the load exceeds the UPS rating. Increase the UPS size or shed load.';}
+    else if(lp>80){m.className='';m.style.color='#92400E';m.textContent='Above 80% load: limited headroom for growth and redundancy (N+1 / 2N).';}
+    else {m.className='';m.style.color='var(--teal)';m.textContent=rt<5?'Runtime is short: check that it covers generator start and transfer.':'Healthy load level with headroom for growth.';}
+    targets(L,V);
+    draw(capKW,L);
+  }
+  function targets(L,V){
+    const eff=v('eff')/100,C=v('ah'),s=Math.max(1,v('str')),k=chem==='vrla'?1.15:1.05,H=10,use=chem==='vrla'?1:0.9,age=v('age')/100;
+    const Iload=L*1000/eff/V;
+    let h='<tr><td style="font-weight:600">Target</td><td style="font-family:var(--body);font-weight:600;text-align:right">Max load on this bank · Battery for '+f(L)+' kW</td></tr>';
+    [15,30,60].forEach(t=>{
+      const r=Math.pow(t/(60*H*use*age),1/k);
+      const Imax=C/(H*r);
+      const maxKW=Imax*V*s*eff/1000;
+      const ahNeed=(Iload/s)*H*r;
+      const strNeed=Math.ceil(Iload/Imax);
+      const ok=maxKW>=L;
+      h+=`<tr><td><b style="color:${ok?'var(--teal)':'#B91C1C'}">${ok?'✓':'✗'} ${t} min</b></td><td>${f(maxKW,1)} kW · ${f(Math.ceil(ahNeed))} Ah × ${s} str or ${strNeed} × ${f(C)} Ah</td></tr>`;
+    });
+    document.getElementById('tgt').innerHTML=h;
+  }
+  function draw(capKW,L){
+    const c=$('#ch'),dpr=devicePixelRatio||1,W=c.clientWidth,Hh=200;c.width=W*dpr;c.height=Hh*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,Hh);
+    const pl=44,pr=12,pt=12,pb=30,pw=W-pl-pr,ph=Hh-pt-pb,pts=[];
+    for(let i=10;i<=100;i+=2)pts.push([i,runtimeMin(capKW*i/100)]);
+    const ym=Math.max(5,Math.min(240,pts[0][1]));const Y=m=>pt+ph-Math.min(1,m/ym)*ph,X=p=>pl+(p-10)/90*pw;
+    x.strokeStyle='#DDE4EA';x.fillStyle='#5F6B7A';x.font='11px JetBrains Mono, monospace';x.lineWidth=1;
+    for(let i=0;i<=4;i++){const yy=pt+ph*i/4;x.beginPath();x.moveTo(pl,yy);x.lineTo(W-pr,yy);x.stroke();x.fillText(Math.round(ym*(1-i/4))+'m',4,yy+4);}
+    [10,25,50,75,100].forEach(p=>x.fillText(p+'%',X(p)-12,Hh-10));
+    const gr=x.createLinearGradient(0,pt,0,pt+ph);gr.addColorStop(0,'rgba(20,184,166,.28)');gr.addColorStop(1,'rgba(20,184,166,0)');
+    x.beginPath();pts.forEach(([p,m],i)=>i?x.lineTo(X(p),Y(m)):x.moveTo(X(p),Y(m)));x.lineTo(X(100),pt+ph);x.lineTo(X(10),pt+ph);x.closePath();x.fillStyle=gr;x.fill();
+    x.beginPath();pts.forEach(([p,m],i)=>i?x.lineTo(X(p),Y(m)):x.moveTo(X(p),Y(m)));x.strokeStyle='#0F766E';x.lineWidth=2.5;x.stroke();
+    x.setLineDash([4,4]);x.lineWidth=1;x.font='10.5px JetBrains Mono, monospace';[15,30,60].forEach(t=>{if(t>ym)return;const yy=Y(t);x.strokeStyle='#F59E0B';x.beginPath();x.moveTo(pl,yy);x.lineTo(W-pr,yy);x.stroke();x.fillStyle='#B45309';x.fillText(t+' min',W-pr-46,yy-4);});x.setLineDash([]);
+    const lp=Math.min(100,Math.max(10,L/capKW*100));const my=Y(runtimeMin(capKW*lp/100));x.fillStyle='#0B1220';x.beginPath();x.arc(X(lp),my,6,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  }
+  document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+  document.querySelectorAll('#pf button').forEach(b=>b.onclick=()=>{pf=+b.dataset.v;document.querySelectorAll('#pf button').forEach(z=>z.classList.toggle('on',z===b));calc();});
+  document.querySelectorAll('#chem button').forEach(b=>b.onclick=()=>{chem=b.dataset.v;document.querySelectorAll('#chem button').forEach(z=>z.classList.toggle('on',z===b));calc();});
+  addEventListener('resize',calc);calc();
+})();
+</script>
+
+<section class="wrap" style="padding:20px 24px 60px">
+  <h2 style="font-size:32px;margin-bottom:20px">Frequently asked questions</h2>
+  <div class="grid" style="gap:12px"><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">How is UPS battery runtime calculated?</summary><p style="margin:10px 0 0">Battery current is the load divided by inverter efficiency and DC bus voltage. Runtime then follows the battery’s discharge curve; this tool approximates it with Peukert’s law.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">What UPS load percentage is recommended?</summary><p style="margin:10px 0 0">Many designs keep normal UPS load at or below about 80% to leave headroom for growth, inrush and redundancy schemes such as N+1 or 2N.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">Why use an aging factor?</summary><p style="margin:10px 0 0">Battery capacity falls over its life. Sizing with an 80% factor makes sure the bank still meets the runtime at end of life.</p></details></div>
+  <div class="card" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:16px;align-items:center"><img src="../../assets/felix-george.jpg" alt="Felix George" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b style="font-family:var(--display);font-size:20px">Built by Felix George</b><p style="margin:2px 0 0">Technical Lead – Critical Infrastructure · RCDD · ATD · PMP · CPP</p></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="https://wa.me/97450956455">Discuss your project</a><a class="btn ghost" href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214b" defer></script>
+</body>
+</html>

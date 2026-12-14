@@ -1,0 +1,68 @@
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>Facility power</h2>
+      <p class="sub">Average power draw in kW. Drag the sliders or type values.</p>
+      <div class="f"><label for="it">IT equipment load <output id="itv"></output></label><input type="range" id="it" min="10" max="5000" step="10" value="500"><small>Servers, storage and network measured at the PDU or rack.</small></div>
+      <div class="f"><label for="cool">Cooling <output id="coolv"></output></label><input type="range" id="cool" min="0" max="4000" step="5" value="180"><small>Chillers, CRAH/CRAC, pumps, cooling towers, dry coolers.</small></div>
+      <div class="f"><label for="loss">Electrical losses <output id="lossv"></output></label><input type="range" id="loss" min="0" max="1000" step="1" value="45"><small>UPS, transformers, PDUs and distribution.</small></div>
+      <div class="f" style="margin:0"><label for="oth">Lighting &amp; other <output id="othv"></output></label><input type="range" id="oth" min="0" max="500" step="1" value="15"><small>Lighting, offices, security and BMS.</small></div>
+    </div>
+    <div class="panel">
+      <h2>Cost &amp; carbon</h2>
+      <p class="sub">Edit these to match your tariff and grid.</p>
+      <div class="row2">
+        <div class="f"><label for="tar">Tariff per kWh</label><input type="number" id="tar" min="0" step="0.01" value="0.30"></div>
+        <div class="f"><label for="cur">Currency</label><select id="cur"><option>QAR</option><option>USD</option><option>AED</option><option>SAR</option><option>EUR</option></select></div>
+      </div>
+      <div class="f"><label for="co2">Grid emission factor <span class="v">kg CO₂ / kWh</span></label><input type="number" id="co2" min="0" step="0.01" value="0.49"></div>
+      <div class="f" style="margin:0"><label for="tgt">Target PUE for savings <output id="tgtv"></output></label><input type="range" id="tgt" min="1.05" max="2.5" step="0.01" value="1.35"></div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub">PUE = total facility power ÷ IT power</p>
+      <div class="gauge"><svg viewBox="0 0 300 180" width="100%" style="max-width:380px" role="img" aria-label="PUE gauge">
+        <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#0F766E"/><stop offset=".45" stop-color="#14B8A6"/><stop offset=".7" stop-color="#F59E0B"/><stop offset="1" stop-color="#DC2626"/></linearGradient></defs>
+        <path d="M30 150a120 120 0 01240 0" fill="none" stroke="#E5E9EE" stroke-width="22" stroke-linecap="round"/>
+        <path d="M30 150a120 120 0 01240 0" fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round" opacity=".9"/>
+        <g id="needle" style="transform-origin:150px 150px;transition:transform .8s cubic-bezier(.2,.8,.2,1.2)"><path d="M150 150L150 46" stroke="#0B1220" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#0B1220"/></g>
+        <text x="30" y="176" font-size="12" fill="#5F6B7A" text-anchor="middle" font-family="JetBrains Mono">1.0</text><text x="270" y="176" font-size="12" fill="#5F6B7A" text-anchor="middle" font-family="JetBrains Mono">3.0</text>
+      </svg></div>
+      <div style="text-align:center;margin-top:-8px"><div style="font-family:var(--display);font-weight:700;font-size:64px;letter-spacing:-.04em;line-height:1" id="pue">1.48</div><div id="rate" style="display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px"></div></div>
+      <div class="kpi" style="margin-top:20px">
+        <div><b id="dcie">0%</b><span>DCiE (IT ÷ total)</span></div>
+        <div><b id="tot">0</b><span>Total facility, kW</span></div>
+        <div><b id="mwh">0</b><span>Annual energy, MWh</span></div>
+        <div><b id="cost">0</b><span id="costl">Annual cost</span></div>
+        <div><b id="ovh">0</b><span>Overhead energy / yr, MWh</span></div>
+        <div><b id="co2t">0</b><span>Annual CO₂, tonnes</span></div>
+      </div>
+      <div style="font-weight:600;font-size:14px">Where the power goes</div>
+      <div class="bars" id="bars"></div>
+      <div class="note" id="save"></div>
+      <div class="note"><b>Ratings used:</b> below 1.2 excellent, 1.2–1.4 efficient, 1.4–1.6 average, 1.6–2.0 inefficient, above 2.0 poor. Use annualised measurements for a true PUE, as defined in ISO/IEC 30134-2.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  function calc(){
+    const it=Math.max(1,v('it')),c=v('cool'),l=v('loss'),o=v('oth'),tot=it+c+l+o,p=tot/it,cur=$('#cur').value,tar=v('tar'),ef=v('co2'),tgt=v('tgt');
+    ['it','cool','loss','oth'].forEach(k=>$('#'+k+'v').textContent=f(v(k))+' kW');$('#tgtv').textContent=tgt.toFixed(2);
+    $('#pue').textContent=p.toFixed(2);$('#dcie').textContent=f(100/p,1)+'%';$('#tot').textContent=f(tot);
+    const mwh=tot*8.76,ovh=(tot-it)*8.76;$('#mwh').textContent=f(mwh);$('#ovh').textContent=f(ovh);$('#cost').textContent=f(mwh*1000*tar/1e6,2)+'M';$('#costl').textContent='Annual cost, '+cur;$('#co2t').textContent=f(mwh*ef);
+    const ang=-90+Math.min(1,Math.max(0,(p-1)/2))*180;$('#needle').style.transform=`rotate(${ang}deg)`;
+    const R=p<1.2?['Excellent','#0F766E','#CCFBF1']:p<1.4?['Efficient','#0F766E','#E6FFFA']:p<1.6?['Average','#92400E','#FEF3C7']:p<2?['Inefficient','#9A3412','#FFEDD5']:['Poor','#991B1B','#FEE2E2'];
+    const r=$('#rate');r.textContent=R[0];r.style.color=R[1];r.style.background=R[2];
+    const parts=[['IT load',it,'#0F766E'],['Cooling',c,'#14B8A6'],['Electrical losses',l,'#F59E0B'],['Lighting & other',o,'#94A3B8']];
+    $('#bars').innerHTML=parts.map(([n,x,col])=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${x/tot*100}%;background:${col}"></i></div><span>${f(x/tot*100,1)}%</span></div>`).join('');
+    const s=$('#save');
+    if(tgt<p){const sv=(p-tgt)*it*8.76;s.innerHTML=`<b>Reaching PUE ${tgt.toFixed(2)}</b> would save about <b>${f(sv)} MWh</b>, <b>${cur} ${f(sv*1000*tar)}</b> and <b>${f(sv*ef)} t CO₂</b> a year at this IT load.`;}
+    else s.innerHTML=`Your PUE is already at or below the ${tgt.toFixed(2)} target. Move the target slider lower to see the next step.`;
+  }
+  document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+})();
+</script>

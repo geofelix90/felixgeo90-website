@@ -1,0 +1,92 @@
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>Cameras</h2>
+      <p class="sub">MOI-SSD: 120 days of 24/7 recording.</p>
+      <div class="f"><label for="cams">Number of cameras <span class="v" id="camsv"></span></label><input type="number" id="cams" min="1" max="20000" value="64"><input type="range" id="camsr" min="1" max="1000" value="64" aria-label="Number of cameras slider"></div>
+      <div class="row2">
+        <div class="f"><label for="res">Resolution</label><select id="res"><option value="2.5" selected>Full HD 1080p (2 MP)</option><option value="4">2K 1440p (4 MP)</option><option value="5">5 MP</option><option value="8">4K UHD (8 MP)</option></select></div>
+        <div class="f"><label for="br">Bitrate per camera</label><div style="position:relative"><input type="number" id="br" min="0.1" step="0.1" value="2.5" style="padding-right:62px"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px">Mbps</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="f" style="margin:0"><label for="days">Retention</label><div style="position:relative"><input type="number" id="days" min="1" max="3650" value="120" style="padding-right:56px"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px">days</span></div><small>120 days per MOI-SSD</small></div>
+        <div class="f" style="margin:0"><label for="margin">Growth margin</label><div style="position:relative"><input type="number" id="margin" min="0" max="100" value="10" style="padding-right:36px"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px">%</span></div><small>24/7 continuous recording</small></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Recorder &amp; storage</h2>
+      <p class="sub">Units are sized fully populated with disks.</p>
+      <div class="f"><label>NVR / JBOD</label><div class="seg bays" id="bays"><button data-v="8">8-bay NVR</button><button data-v="16" class="on">16-bay NVR</button><button data-v="24">24-bay JBOD</button><button data-v="48">48-bay JBOD</button></div><small>24- and 48-bay JBODs are split into RAID groups of up to 12 disks.</small></div>
+      <div class="row2">
+        <div class="f"><label>RAID</label><div class="seg" id="raid"><button data-v="5" class="on">RAID 5</button><button data-v="6">RAID 6</button></div></div>
+        <div class="f"><label>Hot spare</label><div class="seg" id="hs"><button data-v="0">Without</button><button data-v="1" class="on">With</button></div></div>
+      </div>
+      <div class="f" style="margin:0"><label for="disk">Disk size</label><select id="disk"><option>4</option><option>6</option><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>22</option><option>24</option></select><small>TB per HDD. Usable space is taken as 93% of the label size.</small></div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub" id="summary"></p>
+      <div class="kpi">
+        <div class="hero-k"><b id="kReq">0 TB</b><span>Storage required for 120 days (incl. margin)</span></div>
+        <div class="hdd" style="grid-column:1/-1;background:#fff;border:2px solid var(--teal)"><span style="font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.04em">HDD SUMMARY</span><b id="kHdd" style="font-size:36px;margin-top:4px">0 × 12 TB HDDs</b><span id="kHddB" style="font-size:14px;color:var(--ink2)"></span><div id="kHddBar" style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 8px"></div><span id="kHddM" style="font-size:13px"></span></div>
+        <div><b id="kUnits">0</b><span id="kUnitsL">Units needed</span></div>
+        <div><b id="kRawK">0</b><span>Raw capacity, TB</span></div>
+        <div><b id="kBw">0</b><span>Total bitrate, Mbps</span></div>
+        <div><b id="kDay">0</b><span>Data per day, TB</span></div>
+      </div>
+      <div style="font-weight:600;font-size:14px">Compare NVR / JBOD, RAID and hot spare</div>
+      <p style="margin:2px 0 8px;font-size:13px;color:var(--mute)">Units needed · usable TB per unit. Tap a cell to select it.</p>
+      <div style="overflow-x:auto"><table class="tbl mx" id="mx"></table></div>
+      <div style="font-weight:600;font-size:14px;margin-top:16px">Bay layout per unit <span style="font-weight:400;color:var(--mute)" id="layout"></span></div>
+      <div class="disks" id="disks" aria-hidden="true"></div>
+      <div style="display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-bottom:8px"><span><i class="disk" style="display:inline-block;width:10px;height:12px;vertical-align:-1px;animation:none"></i> data</span><span><i class="disk p" style="display:inline-block;width:10px;height:12px;vertical-align:-1px;animation:none"></i> parity</span><span><i class="disk h" style="display:inline-block;width:10px;height:12px;vertical-align:-1px;animation:none"></i> hot spare</span></div>
+      <table class="tbl" id="tbl"></table>
+      <div class="note"><b>How this is calculated.</b> Storage = cameras × bitrate × 24 h × retention days, plus the growth margin. Usable capacity per unit = (disks − parity − hot spares) × disk size × 93%. Bitrate depends on the camera, scene and settings; 2.5 Mbps suits Full HD at 15 fps H.264 in a typical scene. Confirm with the vendor's calculator and the latest SSD manual before final design.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),fmt=(n,d=1)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:n<10&&d?d:0});
+  let raid=5,bays=16,hs=1;
+  function calc(){
+    const cams=Math.max(1,+$('#cams').value||1),br=Math.max(0.1,+$('#br').value||2.5),days=Math.max(1,+$('#days').value||120),margin=(+$('#margin').value||0)/100,disk=+$('#disk').value;
+    $('#camsv').textContent=cams+' cams';
+    const bw=cams*br,tb=bw*1e6/8*86400*days/1e12,req=tb*(1+margin);
+    const L=(B,h,r)=>{const sp=h?(B>=48?2:1):0,n=B-sp,ng=B<=16?1:Math.ceil(n/12),base=Math.floor(n/ng),ex=n%ng,gs=[];for(let i=0;i<ng;i++)gs.push(base+(i<ex?1:0));const p=r==5?1:2,use=gs.reduce((a,g)=>a+(g-p)*disk*0.93,0);return{sp,gs,p,use,units:Math.max(1,Math.ceil(req/use))};};
+    const cur=L(bays,hs,raid);
+    $('#kReq').textContent=fmt(req)+' TB';$('#kBw').textContent=fmt(bw,0);$('#kDay').textContent=fmt(bw*1e6/8*86400/1e12,2);
+    const cap=disk*0.93,ng=cur.gs.length,dataD=cur.units*cur.gs.reduce((a,g)=>a+g-cur.p,0),parD=cur.units*ng*cur.p,spD=cur.units*cur.sp,tot=cur.units*bays;
+    let rem=req-(cur.units-1)*cur.use,last=0;for(const g of cur.gs){if(rem<=0)break;if((g-cur.p)*cap>=rem){last+=Math.ceil(rem/cap)+cur.p;rem=0;}else{last+=g;rem-=(g-cur.p)*cap;}}last+=cur.sp;const minD=(cur.units-1)*bays+last;
+    $('#kHdd').textContent=`${tot} × ${disk} TB HDDs`;
+    $('#kHddB').innerHTML=`<b style="color:var(--teal)">${dataD} data</b> + <b style="color:#B45309">${parD} parity</b>${spD?` + <b style="color:#64748B">${spD} hot spare</b>`:''} in ${cur.units} × ${bays}-bay ${bays<=16?'NVR':'JBOD'}${cur.units>1?'s':''} · RAID ${raid}`;
+    $('#kHddBar').innerHTML=`<i style="flex:${dataD};background:var(--teal)"></i><i style="flex:${parD};background:#F59E0B"></i><i style="flex:${spD};background:#94A3B8"></i>`;
+    $('#kHddM').innerHTML=minD<tot?`Minimum to meet ${fmt(req,0)} TB: <b>${minD} HDDs</b>, leaving ${tot-minD} bay${tot-minD>1?'s':''} free for expansion.`:`All bays are used to meet ${fmt(req,0)} TB.`;
+    $('#kRawK').textContent=fmt(tot*disk,0);
+    $('#kUnits').textContent=cur.units;$('#kUnitsL').textContent=(bays<=16?bays+'-bay NVRs':bays+'-bay JBODs')+' needed';
+    document.querySelector('.hero-k span').textContent=`Storage required for ${days} days (incl. ${Math.round(margin*100)}% margin)`;
+    $('#summary').textContent=`${cams} cameras × ${br} Mbps · ${days} days · ${bays}-bay ${bays<=16?'NVR':'JBOD'} · RAID ${raid} ${hs?'with':'without'} hot spare · ${disk} TB disks`;
+    $('#layout').textContent=`· ${cur.gs.map(g=>'RAID '+raid+' ('+g+' disks)').join(' + ')}${cur.sp?` + ${cur.sp} hot spare${cur.sp>1?'s':''}`:''} · ${fmt(cur.use)} TB usable`;
+    const C=[[5,0],[5,1],[6,0],[6,1]];
+    let m='<tr><td style="font-weight:600">Unit</td>'+C.map(([r,h])=>`<td style="font-family:var(--body);font-weight:600;text-align:center">RAID ${r}<br><small style="font-weight:500;color:var(--mute)">${h?'with HS':'no HS'}</small></td>`).join('')+'</tr>';
+    [8,16,24,48].forEach(B=>{m+=`<tr><td>${B}-bay ${B<=16?'NVR':'JBOD'}</td>`+C.map(([r,h])=>{const x=L(B,h,r),on=B==bays&&r==raid&&h==hs;return `<td data-b="${B}" data-r="${r}" data-h="${h}" style="text-align:center;cursor:pointer;border-radius:8px;${on?'background:var(--teal);color:#fff':''}"><b>${x.units}</b> · ${fmt(x.use,0)}</td>`;}).join('')+'</tr>';});
+    $('#mx').innerHTML=m;
+    $('#tbl').innerHTML=`<tr><td>Cameras × bitrate</td><td>${cams} × ${br} = ${fmt(bw,0)} Mbps</td></tr><tr><td>Recording data, ${days} days</td><td>${fmt(tb)} TB</td></tr><tr><td>+ ${Math.round(margin*100)}% growth margin</td><td>${fmt(req)} TB</td></tr><tr><td>Usable capacity provided</td><td>${fmt(cur.units*cur.use)} TB</td></tr><tr><td>Raw capacity installed</td><td>${fmt(cur.units*bays*disk,0)} TB</td></tr><tr><td>Cameras per unit</td><td>~${Math.ceil(cams/cur.units)} · ${fmt(bw/cur.units,0)} Mbps</td></tr>`;
+    let h='',k=0;cur.gs.forEach(g=>{for(let i=0;i<g;i++)h+=`<i class="disk${i>=g-cur.p?' p':''}" style="animation-delay:${(k++)*15}ms"></i>`;h+='<span style="width:8px"></span>';});for(let i=0;i<cur.sp;i++)h+='<i class="disk h"></i>';
+    h+=`<span style="align-self:center;font-family:var(--mono);font-size:13px;color:var(--mute);margin-left:6px">× ${cur.units} unit${cur.units>1?'s':''}</span>`;
+    $('#disks').innerHTML=h;
+  }
+  const sync=()=>{[['#raid',raid],['#bays',bays],['#hs',hs]].forEach(([s,v])=>document.querySelectorAll(s+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v==v)));};
+  document.querySelectorAll('#raid button').forEach(b=>b.onclick=()=>{raid=+b.dataset.v;sync();calc();});
+  document.querySelectorAll('#bays button').forEach(b=>b.onclick=()=>{bays=+b.dataset.v;sync();calc();});
+  document.querySelectorAll('#hs button').forEach(b=>b.onclick=()=>{hs=+b.dataset.v;sync();calc();});
+  $('#mx').addEventListener('click',e=>{const td=e.target.closest('td[data-b]');if(!td)return;bays=+td.dataset.b;raid=+td.dataset.r;hs=+td.dataset.h;sync();calc();});
+  $('#cams').addEventListener('input',()=>{$('#camsr').value=Math.min(1000,$('#cams').value);calc();});
+  $('#camsr').addEventListener('input',()=>{$('#cams').value=$('#camsr').value;calc();});
+  $('#res').addEventListener('change',()=>{$('#br').value=$('#res').value;calc();});
+  ['br','days','margin','disk'].forEach(id=>$('#'+id).addEventListener('input',calc));
+  calc();
+})();
+</script>

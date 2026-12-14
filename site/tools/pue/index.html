@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FA">
+<title>PUE Calculator: Data Center Power Usage Effectiveness | Felix George</title>
+<meta name="description" content="Free data center PUE calculator. Enter IT, cooling and electrical loss loads to get PUE, DCiE, annual energy, cost and CO2, plus savings from a target PUE.">
+<link rel="canonical" href="https://felixgeo90.com/tools/pue/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="PUE Calculator: Data Center Power Usage Effectiveness | Felix George"><meta property="og:description" content="Free data center PUE calculator. Enter IT, cooling and electrical loss loads to get PUE, DCiE, annual energy, cost and CO2, plus savings from a target PUE.">
+<meta property="og:url" content="https://felixgeo90.com/tools/pue/"><meta property="og:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://felixgeo90.com/assets/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214b">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pue calculator", "url": "https://felixgeo90.com/tools/pue/", "description": "Free data center PUE calculator. Enter IT, cooling and electrical loss loads to get PUE, DCiE, annual energy, cost and CO2, plus savings from a target PUE.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Felix George", "url": "https://felixgeo90.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://felixgeo90.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Pue calculator", "item": "https://felixgeo90.com/tools/pue/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is PUE?", "acceptedAnswer": {"@type": "Answer", "text": "Power Usage Effectiveness is total facility power divided by IT equipment power. A PUE of 1.0 would mean every watt goes to IT; real facilities are higher because of cooling and electrical losses."}}, {"@type": "Question", "name": "What is a good PUE?", "acceptedAnswer": {"@type": "Answer", "text": "Below 1.4 is efficient for most facilities; below 1.2 is excellent. Hot climates such as Qatar make low PUE harder because cooling works harder for more of the year."}}, {"@type": "Question", "name": "What is DCiE?", "acceptedAnswer": {"@type": "Answer", "text": "Data Center infrastructure Efficiency is the inverse of PUE, shown as a percentage: IT power divided by total facility power."}}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../#expertise">Expertise</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../cctv-storage/">CCTV storage calculator</a><a href="../pue/">PUE calculator</a><a href="../ups-runtime/">UPS runtime calculator</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<section class="tool-hero"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#tools">Tools</a> / PUE</nav>
+  <div class="eyebrow">TOOL 02 · ENERGY EFFICIENCY</div>
+  <h1>PUE calculator</h1>
+  <p class="lead" style="margin-top:16px">Turn IT, cooling and electrical losses into PUE and DCiE, see where the power goes, and estimate the energy, cost and CO₂ saved by reaching a target PUE.</p>
+  <div class="tabs"><a href="../cctv-storage/">CCTV storage</a><a href="../pue/" class="on" aria-current="page">PUE</a><a href="../ups-runtime/">UPS runtime</a></div>
+</div></section>
+<div class="calc wrap">
+  <div>
+    <div class="panel" style="margin-bottom:20px">
+      <h2>Facility power</h2>
+      <p class="sub">Average power draw in kW. Drag the sliders or type values.</p>
+      <div class="f"><label for="it">IT equipment load <output id="itv"></output></label><input type="range" id="it" min="10" max="5000" step="10" value="500"><small>Servers, storage and network measured at the PDU or rack.</small></div>
+      <div class="f"><label for="cool">Cooling <output id="coolv"></output></label><input type="range" id="cool" min="0" max="4000" step="5" value="180"><small>Chillers, CRAH/CRAC, pumps, cooling towers, dry coolers.</small></div>
+      <div class="f"><label for="loss">Electrical losses <output id="lossv"></output></label><input type="range" id="loss" min="0" max="1000" step="1" value="45"><small>UPS, transformers, PDUs and distribution.</small></div>
+      <div class="f" style="margin:0"><label for="oth">Lighting &amp; other <output id="othv"></output></label><input type="range" id="oth" min="0" max="500" step="1" value="15"><small>Lighting, offices, security and BMS.</small></div>
+    </div>
+    <div class="panel">
+      <h2>Cost &amp; carbon</h2>
+      <p class="sub">Edit these to match your tariff and grid.</p>
+      <div class="row2">
+        <div class="f"><label for="tar">Tariff per kWh</label><input type="number" id="tar" min="0" step="0.01" value="0.30"></div>
+        <div class="f"><label for="cur">Currency</label><select id="cur"><option>QAR</option><option>USD</option><option>AED</option><option>SAR</option><option>EUR</option></select></div>
+      </div>
+      <div class="f"><label for="co2">Grid emission factor <span class="v">kg CO₂ / kWh</span></label><input type="number" id="co2" min="0" step="0.01" value="0.49"></div>
+      <div class="f" style="margin:0"><label for="tgt">Target PUE for savings <output id="tgtv"></output></label><input type="range" id="tgt" min="1.05" max="2.5" step="0.01" value="1.35"></div>
+    </div>
+  </div>
+  <div class="out">
+    <div class="panel">
+      <h2>Results</h2>
+      <p class="sub">PUE = total facility power ÷ IT power</p>
+      <div class="gauge"><svg viewBox="0 0 300 180" width="100%" style="max-width:380px" role="img" aria-label="PUE gauge">
+        <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#0F766E"/><stop offset=".45" stop-color="#14B8A6"/><stop offset=".7" stop-color="#F59E0B"/><stop offset="1" stop-color="#DC2626"/></linearGradient></defs>
+        <path d="M30 150a120 120 0 01240 0" fill="none" stroke="#E5E9EE" stroke-width="22" stroke-linecap="round"/>
+        <path d="M30 150a120 120 0 01240 0" fill="none" stroke="url(#gg)" stroke-width="22" stroke-linecap="round" opacity=".9"/>
+        <g id="needle" style="transform-origin:150px 150px;transition:transform .8s cubic-bezier(.2,.8,.2,1.2)"><path d="M150 150L150 46" stroke="#0B1220" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#0B1220"/></g>
+        <text x="30" y="176" font-size="12" fill="#5F6B7A" text-anchor="middle" font-family="JetBrains Mono">1.0</text><text x="270" y="176" font-size="12" fill="#5F6B7A" text-anchor="middle" font-family="JetBrains Mono">3.0</text>
+      </svg></div>
+      <div style="text-align:center;margin-top:-8px"><div style="font-family:var(--display);font-weight:700;font-size:64px;letter-spacing:-.04em;line-height:1" id="pue">1.48</div><div id="rate" style="display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px"></div></div>
+      <div class="kpi" style="margin-top:20px">
+        <div><b id="dcie">0%</b><span>DCiE (IT ÷ total)</span></div>
+        <div><b id="tot">0</b><span>Total facility, kW</span></div>
+        <div><b id="mwh">0</b><span>Annual energy, MWh</span></div>
+        <div><b id="cost">0</b><span id="costl">Annual cost</span></div>
+        <div><b id="ovh">0</b><span>Overhead energy / yr, MWh</span></div>
+        <div><b id="co2t">0</b><span>Annual CO₂, tonnes</span></div>
+      </div>
+      <div style="font-weight:600;font-size:14px">Where the power goes</div>
+      <div class="bars" id="bars"></div>
+      <div class="note" id="save"></div>
+      <div class="note"><b>Ratings used:</b> below 1.2 excellent, 1.2–1.4 efficient, 1.4–1.6 average, 1.6–2.0 inefficient, above 2.0 poor. Use annualised measurements for a true PUE, as defined in ISO/IEC 30134-2.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+  function calc(){
+    const it=Math.max(1,v('it')),c=v('cool'),l=v('loss'),o=v('oth'),tot=it+c+l+o,p=tot/it,cur=$('#cur').value,tar=v('tar'),ef=v('co2'),tgt=v('tgt');
+    ['it','cool','loss','oth'].forEach(k=>$('#'+k+'v').textContent=f(v(k))+' kW');$('#tgtv').textContent=tgt.toFixed(2);
+    $('#pue').textContent=p.toFixed(2);$('#dcie').textContent=f(100/p,1)+'%';$('#tot').textContent=f(tot);
+    const mwh=tot*8.76,ovh=(tot-it)*8.76;$('#mwh').textContent=f(mwh);$('#ovh').textContent=f(ovh);$('#cost').textContent=f(mwh*1000*tar/1e6,2)+'M';$('#costl').textContent='Annual cost, '+cur;$('#co2t').textContent=f(mwh*ef);
+    const ang=-90+Math.min(1,Math.max(0,(p-1)/2))*180;$('#needle').style.transform=`rotate(${ang}deg)`;
+    const R=p<1.2?['Excellent','#0F766E','#CCFBF1']:p<1.4?['Efficient','#0F766E','#E6FFFA']:p<1.6?['Average','#92400E','#FEF3C7']:p<2?['Inefficient','#9A3412','#FFEDD5']:['Poor','#991B1B','#FEE2E2'];
+    const r=$('#rate');r.textContent=R[0];r.style.color=R[1];r.style.background=R[2];
+    const parts=[['IT load',it,'#0F766E'],['Cooling',c,'#14B8A6'],['Electrical losses',l,'#F59E0B'],['Lighting & other',o,'#94A3B8']];
+    $('#bars').innerHTML=parts.map(([n,x,col])=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${x/tot*100}%;background:${col}"></i></div><span>${f(x/tot*100,1)}%</span></div>`).join('');
+    const s=$('#save');
+    if(tgt<p){const sv=(p-tgt)*it*8.76;s.innerHTML=`<b>Reaching PUE ${tgt.toFixed(2)}</b> would save about <b>${f(sv)} MWh</b>, <b>${cur} ${f(sv*1000*tar)}</b> and <b>${f(sv*ef)} t CO₂</b> a year at this IT load.`;}
+    else s.innerHTML=`Your PUE is already at or below the ${tgt.toFixed(2)} target. Move the target slider lower to see the next step.`;
+  }
+  document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+})();
+</script>
+
+<section class="wrap" style="padding:20px 24px 60px">
+  <h2 style="font-size:32px;margin-bottom:20px">Frequently asked questions</h2>
+  <div class="grid" style="gap:12px"><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">What is PUE?</summary><p style="margin:10px 0 0">Power Usage Effectiveness is total facility power divided by IT equipment power. A PUE of 1.0 would mean every watt goes to IT; real facilities are higher because of cooling and electrical losses.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">What is a good PUE?</summary><p style="margin:10px 0 0">Below 1.4 is efficient for most facilities; below 1.2 is excellent. Hot climates such as Qatar make low PUE harder because cooling works harder for more of the year.</p></details><details class="card" style="padding:20px 24px"><summary style="cursor:pointer;font-weight:600;font-size:16px;min-height:28px">What is DCiE?</summary><p style="margin:10px 0 0">Data Center infrastructure Efficiency is the inverse of PUE, shown as a percentage: IT power divided by total facility power.</p></details></div>
+  <div class="card" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:16px;align-items:center"><img src="../../assets/felix-george.jpg" alt="Felix George" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b style="font-family:var(--display);font-size:20px">Built by Felix George</b><p style="margin:2px 0 0">Technical Lead – Critical Infrastructure · RCDD · ATD · PMP · CPP</p></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="https://wa.me/97450956455">Discuss your project</a><a class="btn ghost" href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214b" defer></script>
+</body>
+</html>
