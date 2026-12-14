@@ -122,7 +122,7 @@ def shell(title, desc, url, body, ld, depth, og_type='article'):
 <main>
 {body}
 </main>
-<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="{up}">Home</a> · <a href="{up}insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="{up}privacy/">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="{up}">Home</a> · <a href="{up}insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@felixtechtips99" target="_blank" rel="noopener">YouTube</a> · <a href="{up}privacy/">Privacy</a></span></div></footer>
 <script src="{up}assets/site.js?v={V}" defer></script>
 </body>
 </html>

@@ -53,7 +53,7 @@ netlify.toml
 ## Editing a tool
 
 1. Edit `src/tools/<tool>/body.html`. For titles, descriptions or FAQs, edit `src/build_tools.py`.
-2. Run `python3 src/build_tools.py && python3 src/build_articles.py && python3 src/postbuild.py`.
+2. Run `python3 src/build_tools.py && python3 src/build_articles.py && python3 src/build_privacy.py && python3 src/postbuild.py`.
 3. Preview with `cd site && python3 -m http.server`, then open http://localhost:8000.
 4. Commit and deploy.
 

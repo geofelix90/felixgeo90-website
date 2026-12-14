@@ -71,4 +71,14 @@
       x.fillStyle = 'rgba(94,234,212,.8)'; P.forEach(p => { x.beginPath(); x.arc(p.x, p.y, 1.8 * devicePixelRatio, 0, 7); x.fill(); });
     })();
   }
+
+  // YouTube: load the uploads playlist only when clicked (no YouTube cookies before that)
+  const yp = $('#ytPlay');
+  if (yp) yp.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UUJsxLS-s-shlASIOcDh8f4g&autoplay=1&rel=0';
+    f.title = 'Felixtechtips latest videos'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    yp.replaceChildren(f); yp.style.cursor = 'default';
+    if (window.gtag) gtag('event', 'youtube_play');
+  }, { once: true });
 })();
