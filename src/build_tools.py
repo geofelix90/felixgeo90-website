@@ -111,7 +111,7 @@ def page(t):
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="../../privacy/">Privacy</a></span></div></footer>
 <script src="../../assets/site.js?v=20261214d" defer></script>
 <script src="../../assets/share.js?v=20261214d" defer></script>
 </body>
