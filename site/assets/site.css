@@ -145,6 +145,7 @@ section{scroll-margin-top:84px}
 
 /* work */
 .work .card{min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.work .g5{grid-template-columns:repeat(6,minmax(0,1fr))}.work .g5>.card{grid-column:span 2}.work .g5>.card:nth-child(-n+2){grid-column:span 3}
 .work .big{position:absolute;top:10px;right:20px;font-family:var(--display);font-size:96px;font-weight:700;color:rgba(15,118,110,.08);line-height:1}
 
 /* creds */
@@ -264,6 +265,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   .drawer.open{display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px 20px;z-index:49;box-shadow:var(--shadow)}
   .drawer a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:500}
   .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work .g5{grid-template-columns:repeat(2,minmax(0,1fr))}.work .g5>.card:nth-child(n){grid-column:span 1}.work .g5>.card:first-child{grid-column:span 2}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .journey{grid-template-columns:1fr;gap:40px}
   .calc{grid-template-columns:minmax(0,1fr)}.out{position:static}
@@ -273,6 +275,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:28px}
   .sec{padding:76px 0 20px}
   .nav .btn.pri{display:none}
   .g2,.g3,.g4,.steps{grid-template-columns:1fr}
+  .work .g5{grid-template-columns:1fr}.work .g5>.card:nth-child(n){grid-column:auto}
   .stats{grid-template-columns:1fr 1fr;gap:12px}.stat{padding:20px}
   .card{padding:24px}
   .cta{padding:44px 24px;border-radius:26px}
