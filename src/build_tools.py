@@ -6,13 +6,14 @@ ROOT=os.path.join(HERE,'..','site')
 SITE='https://felixgeo90.com'
 FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E"
 TOOLS=[
- dict(slug='cctv-storage',tab='CCTV storage',title='CCTV Storage Calculator for MOI-SSD Qatar (120 Days) | Felix George',
-  h1='CCTV storage calculator',kicker='TOOL 01 · MOI-SSD QATAR',
-  desc='Free CCTV storage calculator for Qatar MOI-SSD 120-day retention. Full HD cameras at 2.5 Mbps, 8/16-bay NVR or 24/48-bay JBOD, RAID 5/6, with or without hot spare.',
-  lead='Size CCTV storage for Qatar’s 120-day MOI-SSD retention. Enter the number of Full HD cameras and bitrate, pick an NVR or JBOD, RAID 5/6 and hot spare, and get storage, unit and disk counts.',
-  faq=[('How long must CCTV recordings be kept in Qatar?','Under Law No. 9 of 2011, enforced by the MOI Security Systems Department (SSD), CCTV recordings must be kept for 120 days.'),
-       ('How much storage does a Full HD camera need for 120 days?','At 2.5 Mbps, typical for 1080p at 15 fps with H.264, one camera needs about 3.2 TB for 120 days of 24/7 recording. H.265 cuts that by around 40%.'),
-       ('Should I use RAID 5 or RAID 6 for CCTV?','RAID 6 survives two disk failures per group, which is safer for large arrays of high-capacity disks with long rebuild times. RAID 5 gives more usable capacity per disk.')]),
+ dict(slug='cctv-storage',tab='CCTV storage',title='CCTV Storage Calculator: 120-Day Retention, RAID & Failover | Felix George',
+  h1='CCTV storage calculator',kicker='TOOL 01 · CCTV STORAGE',
+  desc='Free CCTV storage calculator for 120-day retention. Cameras and bitrate, 8/16/24/48-bay units, RAID 5/6 groups, global hot spares, a 30-day failover unit and ANPR capture storage, with a full HDD schedule.',
+  lead='Size CCTV storage the way design submittals do: recording space per camera, data disks after formatting loss, RAID groups, global hot spares, a 30-day failover unit and ANPR storage, unit by unit.',
+  faq=[('How much storage does a Full HD camera need for 120 days?','At 2.5 Mbps recording 24 hours a day, one camera needs about 3.09 TB for 120 days, using the common submittal method of dividing by 1024 twice.'),
+       ('What is a failover storage unit?','A standby unit that takes over recording if any one storage unit fails. It is sized for the cameras of the largest unit, usually for a shorter retention such as 30 days.'),
+       ('Why is a 16 TB disk counted as about 14.5 TB?','Disks are sold in decimal terabytes, but systems report binary units. A 16 TB disk gives 16 × 1000 ÷ 1.024³ = 14,901 GB, about 14.55 TB.'),
+       ('How many hot spares are needed?','A common rule is at least one global hot spare for every two RAID groups, so a 24-bay unit with two RAID 5 groups has one hot spare.')]),
  dict(slug='pue',tab='PUE',title='PUE Calculator: Data Center Power Usage Effectiveness | Felix George',
   h1='PUE calculator',kicker='TOOL 02 · ENERGY EFFICIENCY',
   desc='Free data center PUE calculator. Enter IT, cooling and electrical loss loads to get PUE, DCiE, annual energy, cost and CO2, plus savings from a target PUE.',
