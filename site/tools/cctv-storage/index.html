@@ -79,7 +79,10 @@
         <div class="f" style="margin:0"><label for="pics">Pictures per day</label><input type="number" id="pics" min="0" max="100000" value="2000"><small>per camera</small></div>
         <div class="f" style="margin:0"><label for="psz">Picture size</label><div style="position:relative"><input type="number" id="psz" min="0.1" step="0.1" value="1" style="padding-right:46px"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px">MB</span></div></div>
       </div>
-      <div class="f" style="margin:16px 0 0"><label>ANPR unit</label><div class="seg" id="abays"><button data-v="8" class="on">8-bay</button><button data-v="16">16-bay</button></div></div>
+      <div class="row2" style="margin-top:16px">
+        <div class="f" style="margin:0"><label>ANPR unit</label><div class="seg" id="abays"><button data-v="8" class="on">8-bay</button><button data-v="16">16-bay</button></div></div>
+        <div class="f" style="margin:0"><label>ANPR hot spare</label><div class="seg" id="ahs"><button data-v="0">Without</button><button data-v="1" class="on">With</button></div></div>
+      </div>
     </div>
   </div>
   <div class="out">
@@ -111,7 +114,7 @@
 <script>
 (function(){
   const $=s=>document.querySelector(s),fmt=(n,d=1)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d&&n<1000?d:0});
-  let raid=5,bays=24,hs=1,fo=1,abays=8;
+  let raid=5,bays=24,hs=1,fo=1,abays=8,ahs=1;
   const E=1e-9;
   // one unit holding `req` TB: data disks, RAID groups, parity, hot spares
   function unit(req,o){const data=Math.max(1,Math.ceil(req/(1-o.f)/o.dT-E)),g=Math.ceil(data/(o.mg-o.p)),h=o.hs?Math.ceil(g/2):0;return{data,g,par:g*o.p,h,tot:data+g*o.p+h,usable:data*o.dT};}
@@ -137,7 +140,7 @@
     if(!P){$('#summary').textContent='This unit size is too small for these settings. Choose a larger unit or smaller groups.';return;}
     // ANPR on its own unit
     let A=null;
-    if(anpr>0){const req=anpr*perCam+anpr*pics*psz*days/1024/1024,u=unit(req,{f,dT,mg,p:raid==5?1:2,hs});A=Object.assign(u,{cams:anpr,req,units:Math.ceil(u.tot/abays)});}
+    if(anpr>0){const req=anpr*perCam+anpr*pics*psz*days/1024/1024,u=unit(req,{f,dT,mg,p:raid==5?1:2,hs:ahs});A=Object.assign(u,{cams:anpr,req,units:Math.ceil(u.tot/abays)});}
     const req=P.units.reduce((a,u)=>a+u.req,0);
     const grand=P.total+(A?A.tot:0);
     const dataD=P.units.reduce((a,u)=>a+u.data,0)+(P.fu?P.fu.data:0)+(A?A.data:0),parD=P.units.reduce((a,u)=>a+u.par,0)+(P.fu?P.fu.par:0)+(A?A.par:0),spD=grand-dataD-parD;
@@ -151,7 +154,7 @@
     $('#kCap').textContent=P.cap;
     $('#kFo').textContent=P.fu?fmt(P.fu.req,2):'0';$('#kFoL').textContent=P.fu?`Failover space, TB (${P.fu.cams} cams × ${fodays} days)`:'No failover unit';
     $('#kPer').textContent=fmt(perCam,2);$('#kBw').textContent=Math.round((cams+anpr)*br);$('#kPerL').textContent=`TB per camera, ${days} days`;
-    $('#summary').textContent=`${cams} cameras × ${br} Mbps · ${hrs} h/day · ${days} days · ${bays}-bay units · RAID ${raid} ${hs?'+ global hot spare':'no hot spare'} · ${disk} TB disks · ${Math.round(f*100)}% formatting loss${fo?` · ${fodays}-day failover`:''}${anpr?` · ${anpr} ANPR`:''}`;
+    $('#summary').textContent=`${cams} cameras × ${br} Mbps · ${hrs} h/day · ${days} days · ${bays}-bay units · RAID ${raid} ${hs?'+ global hot spare':'no hot spare'} · ${disk} TB disks · ${Math.round(f*100)}% formatting loss${fo?` · ${fodays}-day failover`:''}${anpr?` · ${anpr} ANPR${ahs?' + hot spare':', no hot spare'}`:''}`;
     // schedule
     const row=(cls,name,u,bb)=>`<tr class="${cls}"><td>${name}</td><td style="text-align:right">${u.cams}</td><td style="text-align:right">${fmt(u.req,2)}</td><td style="text-align:center">${u.g} × RAID ${raid}</td><td style="text-align:right">${u.data}</td><td style="text-align:right">${u.par}</td><td style="text-align:right">${u.h}</td><td style="text-align:right"><b>${u.tot}</b></td><td style="text-align:right">${fmt(u.usable,1)}</td><td style="text-align:right">${bb?bb-u.tot:''}</td></tr>`;
     let s='<tr><td style="font-weight:600">Unit</td><td style="font-weight:600;text-align:right">Cams</td><td style="font-weight:600;text-align:right">Req. TB</td><td style="font-weight:600;text-align:center">RAID</td><td style="font-weight:600;text-align:right">Data</td><td style="font-weight:600;text-align:right">Parity</td><td style="font-weight:600;text-align:right">Spare</td><td style="font-weight:600;text-align:right">HDDs</td><td style="font-weight:600;text-align:right">Usable TB</td><td style="font-weight:600;text-align:right">Vacant</td></tr>';
@@ -172,8 +175,8 @@
     [8,16,24,48].forEach(B=>{m+=`<tr><td>${B}-bay</td>`+C.map(r=>{const x=plan(B,r,hs,v),on=B==bays&&r==raid;return x?`<td data-b="${B}" data-r="${r}" style="text-align:center;cursor:pointer;border-radius:8px;${on?'background:var(--teal);color:#fff':''}"><b>${x.total}</b> HDDs · ${x.n} units</td>`:'<td style="text-align:center;color:var(--mute)">n/a</td>';}).join('')+'</tr>';});
     $('#mx').innerHTML=m;
   }
-  const sync=()=>{[['#raid',raid],['#bays',bays],['#hs',hs],['#fo',fo],['#abays',abays]].forEach(([s,v])=>document.querySelectorAll(s+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v==v)));};
-  [['#raid',v=>raid=v],['#bays',v=>bays=v],['#hs',v=>hs=v],['#fo',v=>fo=v],['#abays',v=>abays=v]].forEach(([s,fn])=>document.querySelectorAll(s+' button').forEach(b=>b.onclick=()=>{fn(+b.dataset.v);sync();calc();}));
+  const sync=()=>{[['#raid',raid],['#bays',bays],['#hs',hs],['#fo',fo],['#abays',abays],['#ahs',ahs]].forEach(([s,v])=>document.querySelectorAll(s+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v==v)));};
+  [['#raid',v=>raid=v],['#bays',v=>bays=v],['#hs',v=>hs=v],['#fo',v=>fo=v],['#abays',v=>abays=v],['#ahs',v=>ahs=v]].forEach(([s,fn])=>document.querySelectorAll(s+' button').forEach(b=>b.onclick=()=>{fn(+b.dataset.v);sync();calc();}));
   $('#mx').addEventListener('click',e=>{const td=e.target.closest('td[data-b]');if(!td)return;bays=+td.dataset.b;raid=+td.dataset.r;sync();calc();});
   $('#cams').addEventListener('input',()=>{$('#camsr').value=Math.min(1000,$('#cams').value);calc();});
   $('#camsr').addEventListener('input',()=>{$('#cams').value=$('#camsr').value;calc();});
