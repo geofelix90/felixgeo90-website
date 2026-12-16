@@ -83,6 +83,40 @@ ARTICLES = [
 <h2>It isn't all upside</h2>
 <p>Leak risk, fluid management, new skills for the ops team, and mixed air and liquid halls for years to come.</p>
 <p><b>Is your team running liquid cooling yet, or still planning?</b></p>'''),
+ dict(slug='cctv-storage-sizing-120-days-raid-failover', date='2026-12-16', part=None, urn=None,
+  tag='CCTV · STORAGE DESIGN', title='How to size CCTV storage for 120 days: RAID, hot spares and a failover unit',
+  seo='How to Size CCTV Storage for 120 Days (RAID, Hot Spares, Failover)',
+  desc='A step-by-step method for sizing CCTV storage for 120-day retention: space per camera, real disk capacity, formatting loss, RAID 5/6 groups, global hot spares, a 30-day failover unit and ANPR.',
+  tool=('cctv-storage', 'CCTV storage calculator', 'Run your own camera count through the same method, unit by unit.'),
+  body='''<p class="intro">A CCTV storage submittal looks simple: cameras times bitrate times days. In practice, the number of hard drives depends on five more decisions, and each one can move the total by 10% or more. Here is the method used in design submittals, step by step.</p>
+<h2>Step 1: space per camera</h2>
+<p>Start with the recording bitrate. A Full HD (2 MP) camera at 15 fps on H.264 is usually designed at about 2.5 Mbps.</p>
+<p>Space per camera = bitrate × 3,600 × hours per day × days ÷ 8 ÷ 1024 ÷ 1024, in TB.</p>
+<p>At 2.5 Mbps, 24 hours a day for 120 days, that gives <b>3.09 TB per camera</b>. Dividing by 1024 twice is the submittal convention: it keeps the figure in the same binary units that recorders and storage servers report.</p>
+<h2>Step 2: the disk's real capacity</h2>
+<p>Disks are sold in decimal terabytes. A 16 TB disk holds 16 × 1000 ÷ 1.024³ = <b>14,901 GB</b>, which is about 14.55 TB in the units from step 1. A 20 TB disk gives 18,626 GB.</p>
+<h2>Step 3: data disks</h2>
+<p>Data disks = required space ÷ (1 − formatting loss) ÷ real disk capacity, rounded up.</p>
+<p>Formatting loss is typically 3–5% for direct streaming to storage and 5–8% for other setups. Skip it and the array fills before the retention period ends.</p>
+<h2>Step 4: RAID groups and parity</h2>
+<p>Disks are grouped into RAID arrays, typically up to 12 disks per group. Each group gives up one disk to parity in RAID 5, or two in RAID 6.</p>
+<ul><li>An 8-bay unit: 1 RAID group</li><li>A 16- or 24-bay unit: 2 RAID groups</li><li>A 48-bay unit: 4 RAID groups</li></ul>
+<p>RAID 6 survives two failed disks in a group but costs one extra disk per group. On large arrays of big disks, where rebuilds take many hours, that second parity disk is worth considering.</p>
+<h2>Step 5: global hot spares</h2>
+<p>A common rule is at least one global hot spare for every two RAID groups. A failed disk then starts rebuilding straight away, instead of waiting for a site visit.</p>
+<h2>Step 6: fill the units</h2>
+<p>Work out how many cameras one full unit holds, then fill units in turn. A 24-bay unit with 16 TB disks, RAID 5 and one hot spare has two groups of 12 and 11 disks: 21 data disks, 2 parity, 1 spare. At 3% formatting loss, that holds <b>95 cameras</b>.</p>
+<h2>Step 7: the failover unit</h2>
+<p>A failover unit takes over recording if any one storage unit fails. It is sized for the cameras of the largest unit, usually for a shorter retention such as 30 days.</p>
+<p>For 95 cameras over 30 days: 95 × 3.09 × 30 ÷ 120 = <b>73.39 TB</b>. That needs 6 data disks, plus 1 parity and 1 hot spare: 8 disks.</p>
+<h2>Worked example: 410 cameras</h2>
+<p>410 Full HD cameras at 2.5 Mbps, 120 days, 16 TB disks, 24-bay units, RAID 5, 3% formatting loss:</p>
+<ul><li>Recording space: 410 × 3.09 = 1,266.9 TB</li><li>Four full units of 95 cameras: 24 disks each</li><li>One unit for the last 30 cameras: 7 data + 1 parity + 1 spare = 9 disks</li><li>Main storage: 105 disks in 5 units</li><li>Failover unit for 95 cameras, 30 days: 8 disks</li><li><b>Total: 113 × 16 TB disks</b></li></ul>
+<h2>ANPR cameras</h2>
+<p>ANPR cameras record video and capture pictures. Add pictures per day × picture size × days for each one. For example, 2,000 pictures a day at 1 MB for 120 days adds about 0.23 TB per camera. ANPR storage is often kept on its own unit.</p>
+<h2>Check the bitrate first</h2>
+<p>Everything above scales with bitrate. If the real bitrate is 20% higher than designed, the storage is 20% short, for every camera, for the whole retention period. Confirm it with the camera's own figures for the actual scene before the design is final.</p>
+<p><b>How do you size CCTV storage on your projects?</b></p>'''),
 ]
 SERIES = 'Data center cooling series'
 
@@ -132,26 +166,29 @@ AUTHOR = {"@type": "Person", "@id": SITE + "/#person", "name": "Felix George", "
 
 def article_page(a, i):
     url = f"{SITE}/insights/{a['slug']}/"
-    prev = ARTICLES[i - 1] if i > 0 else None
-    nxt = ARTICLES[i + 1] if i + 1 < len(ARTICLES) else None
+    SER = [x for x in ARTICLES if x['part']]
+    j = SER.index(a) if a['part'] else -1
+    prev = SER[j - 1] if j > 0 else None
+    nxt = SER[j + 1] if 0 <= j < len(SER) - 1 else None
     slug, tname, tdesc = a['tool']
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": a['title'], "description": a['desc'], "datePublished": a['date'], "dateModified": a['date'],
-           "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": url, "image": SITE + "/assets/og-image.jpg", "isPartOf": {"@type": "CreativeWorkSeries", "name": SERIES}, "inLanguage": "en"},
+           "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": url, "image": SITE + "/assets/og-image.jpg", "inLanguage": "en"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": SITE + "/insights/"}, {"@type": "ListItem", "position": 3, "name": a['seo'], "item": url}]}]
+    if a['part']: ld[0]["isPartOf"] = {"@type": "CreativeWorkSeries", "name": SERIES}
     pn = ''
     if prev: pn += f'<a class="card" href="../{prev["slug"]}/" style="padding:20px 22px"><span class="tag">← PART {prev["part"]}</span><b style="display:block;font-family:var(--display);font-size:17px;margin-top:4px">{esc(prev["title"])}</b></a>'
     else: pn += '<span></span>'
     if nxt: pn += f'<a class="card" href="../{nxt["slug"]}/" style="padding:20px 22px;text-align:right"><span class="tag">PART {nxt["part"]} →</span><b style="display:block;font-family:var(--display);font-size:17px;margin-top:4px">{esc(nxt["title"])}</b></a>'
     body = f'''<article class="post-art">
 <div class="wrap narrow">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Part {a['part']}</nav>
-  <div class="eyebrow">{a['tag']} · PART {a['part']} OF {len(ARTICLES)}</div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Insights</a> / {('Part ' + str(a['part'])) if a['part'] else 'Article'}</nav>
+  <div class="eyebrow">{a['tag']}{(' · PART ' + str(a['part']) + ' OF ' + str(len(SER))) if a['part'] else ''}</div>
   <h1>{esc(a['title'])}</h1>
   <div class="byline"><img src="../../assets/felix-george.jpg" alt=""><div><b>Felix George</b><span>Technical Lead – Critical Infrastructure · <time datetime="{a['date']}">{nice_date(a['date'])}</time></span></div></div>
   <div class="prose">{a['body']}</div>
   <a class="card toolcta" href="../../tools/{slug}/"><span class="tag">TRY THE TOOL</span><b>{tname} →</b><span>{tdesc}</span></a>
-  <p class="orig">First published as a <a href="{LI.format(a['urn'])}" target="_blank" rel="noopener">LinkedIn post</a>. Join the discussion there.</p>
-  <div class="pn">{pn}</div>
+  {('<p class="orig">First published as a <a href="' + LI.format(a['urn']) + '" target="_blank" rel="noopener">LinkedIn post</a>. Join the discussion there.</p>') if a['urn'] else '<p class="orig">Questions or a different method on your projects? <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>'}
+  {('<div class="pn">' + pn + '</div>') if a['part'] else ''}
 </div>
 </article>'''
     return shell(f"{a['seo']} | Felix George", a['desc'], url, body, ld, 2)
@@ -160,15 +197,15 @@ def index_page():
     url = SITE + '/insights/'
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Insights by Felix George", "url": url, "description": "Practical notes on data center cooling, power and design.", "author": AUTHOR,
            "blogPost": [{"@type": "BlogPosting", "headline": a['title'], "url": f"{SITE}/insights/{a['slug']}/", "datePublished": a['date']} for a in ARTICLES]}]
-    cards = ''.join(f'''<a class="card post rv" href="{a['slug']}/"><span class="tag">{a['tag']} · PART {a['part']}</span><h3>{esc(a['title'])}</h3><p>{esc(a['desc'])}</p><span style="font-size:13px;color:var(--mute)"><time datetime="{a['date']}">{nice_date(a['date'])}</time> · Read article →</span></a>''' for a in ARTICLES)
+    cards = ''.join(f'''<a class="card post rv" href="{a['slug']}/"><span class="tag">{a['tag']}{(' · PART ' + str(a['part'])) if a['part'] else ''}</span><h3>{esc(a['title'])}</h3><p>{esc(a['desc'])}</p><span style="font-size:13px;color:var(--mute)"><time datetime="{a['date']}">{nice_date(a['date'])}</time> · Read article →</span></a>''' for a in sorted(ARTICLES, key=lambda x: x['date'], reverse=True))
     body = f'''<section class="tool-hero"><div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Insights</nav>
   <div class="eyebrow">INSIGHTS</div>
-  <h1>Notes on data center cooling, power and design.</h1>
-  <p class="lead" style="margin-top:16px">Short, practical articles from the field. Start with the five-part {SERIES.lower()}.</p>
+  <h1>Notes on data center cooling, power, CCTV and design.</h1>
+  <p class="lead" style="margin-top:16px">Short, practical articles from the field. Newest first, including the five-part {SERIES.lower()}.</p>
 </div></section>
 <section class="wrap" style="padding:20px 24px 80px"><div class="grid g3">{cards}</div></section>'''
-    return shell('Insights: Data Center Cooling, Power & Design Articles | Felix George', 'Practical articles on data center PUE, containment, temperature setpoints, free cooling and liquid cooling for AI racks, by Felix George in Doha, Qatar.', url, body, ld, 1, 'website')
+    return shell('Insights: Data Center Cooling, Power & Design Articles | Felix George', 'Practical articles on data center PUE, containment, setpoints, free cooling, liquid cooling for AI racks and CCTV storage sizing, by Felix George in Doha, Qatar.', url, body, ld, 1, 'website')
 
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w').write(index_page())
