@@ -45,3 +45,6 @@
   $$('.btn,.brand').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.4}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
   $$('.portrait').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateY(${x*16}deg) rotateX(${-y*14}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
 })();
+
+/* skip-to-content link for keyboard and screen reader users */
+(function(){var m=document.querySelector('main');if(!m||document.querySelector('.skip-link'))return;if(!m.id)m.id='content';var a=document.createElement('a');a.className='skip-link';a.href='#'+m.id;a.textContent='Skip to content';m.tabIndex=-1;document.body.prepend(a);})();
