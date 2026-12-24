@@ -99,3 +99,5 @@ img.yt-av{background:none;padding:0;object-fit:contain}
 #updates .card h3,#updates .card p{margin:0}
 #updates .up-d{color:var(--mute);font-size:13px}
 #updates .up-more{margin-top:auto;font-weight:600;font-size:14px}
+.music-btn{position:fixed;right:16px;bottom:16px;z-index:60;padding:10px 16px;border-radius:999px;border:1px solid var(--line,#2a3358);background:rgba(10,14,34,.85);color:#fff;font:600 13px var(--body,sans-serif);cursor:pointer;backdrop-filter:blur(8px)}
+.music-btn[aria-pressed="true"]{border-color:#38E8FF;box-shadow:0 0 18px -6px #38E8FF}
