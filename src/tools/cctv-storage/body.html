@@ -16,7 +16,7 @@
     <div class="panel" style="margin-bottom:20px">
       <h2>Storage units</h2>
       <p class="sub">Cameras are filled into each unit up to its capacity.</p>
-      <div class="f"><label>Unit size</label><div class="seg bays" id="bays"><button data-v="8">8-bay</button><button data-v="16">16-bay</button><button data-v="24" class="on">24-bay</button><button data-v="48">48-bay</button></div><small>8/16-bay recorders or 24/48-bay storage servers and JBODs.</small></div>
+      <div class="f"><label for="bays">Unit size</label><select id="bays"><option value="8">8-bay NVR</option><option value="12">12-bay JBOD</option><option value="16">16-bay NVR</option><option value="24" selected>24-bay JBOD</option><option value="36">36-bay JBOD</option><option value="48">48-bay JBOD</option><option value="60">60-bay JBOD</option><option value="84">84-bay JBOD</option><option value="102">102-bay JBOD</option></select><small>Recorders (NVR) or storage servers and JBODs.</small></div>
       <div class="row2">
         <div class="f"><label>RAID</label><div class="seg" id="raid"><button data-v="5" class="on">RAID 5</button><button data-v="6">RAID 6</button></div></div>
         <div class="f"><label>Global hot spare</label><div class="seg" id="hs"><button data-v="0">Without</button><button data-v="1" class="on">With</button></div></div>
@@ -136,11 +136,12 @@
     $('#layout').textContent=`· Unit 1: ${gs.map(n=>`${n+P.p}-disk RAID ${raid}`).join(' + ')}${full.h?` + ${full.h} hot spare`:''} · ${full.cams} cameras`;
     // compare
     const C=[5,6];let m='<tr><td style="font-weight:600">Unit</td>'+C.map(r=>`<td style="font-family:var(--body);font-weight:600;text-align:center">RAID ${r}</td>`).join('')+'</tr>';
-    [8,16,24,48].forEach(B=>{m+=`<tr><td>${B}-bay</td>`+C.map(r=>{const x=plan(B,r,hs,v),on=B==bays&&r==raid;return x?`<td data-b="${B}" data-r="${r}" style="text-align:center;cursor:pointer;border-radius:8px;${on?'background:var(--teal);color:#fff':''}"><b>${x.total}</b> HDDs · ${x.n} units</td>`:'<td style="text-align:center;color:var(--mute)">n/a</td>';}).join('')+'</tr>';});
+    [...$('#bays').options].map(o=>+o.value).forEach(B=>{m+=`<tr><td>${B}-bay</td>`+C.map(r=>{const x=plan(B,r,hs,v),on=B==bays&&r==raid;return x?`<td data-b="${B}" data-r="${r}" style="text-align:center;cursor:pointer;border-radius:8px;${on?'background:var(--teal);color:#fff':''}"><b>${x.total}</b> HDDs · ${x.n} units</td>`:'<td style="text-align:center;color:var(--mute)">n/a</td>';}).join('')+'</tr>';});
     $('#mx').innerHTML=m;
   }
-  const sync=()=>{[['#raid',raid],['#bays',bays],['#hs',hs],['#fo',fo],['#abays',abays],['#ahs',ahs]].forEach(([s,v])=>document.querySelectorAll(s+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v==v)));};
-  [['#raid',v=>raid=v],['#bays',v=>bays=v],['#hs',v=>hs=v],['#fo',v=>fo=v],['#abays',v=>abays=v],['#ahs',v=>ahs=v]].forEach(([s,fn])=>document.querySelectorAll(s+' button').forEach(b=>b.onclick=()=>{fn(+b.dataset.v);sync();calc();}));
+  const sync=()=>{$('#bays').value=bays;[['#raid',raid],['#hs',hs],['#fo',fo],['#abays',abays],['#ahs',ahs]].forEach(([s,v])=>document.querySelectorAll(s+' button').forEach(x=>x.classList.toggle('on',+x.dataset.v==v)));};
+  [['#raid',v=>raid=v],['#hs',v=>hs=v],['#fo',v=>fo=v],['#abays',v=>abays=v],['#ahs',v=>ahs=v]].forEach(([s,fn])=>document.querySelectorAll(s+' button').forEach(b=>b.onclick=()=>{fn(+b.dataset.v);sync();calc();}));
+  $('#bays').addEventListener('change',()=>{bays=+$('#bays').value;calc();});
   $('#mx').addEventListener('click',e=>{const td=e.target.closest('td[data-b]');if(!td)return;bays=+td.dataset.b;raid=+td.dataset.r;sync();calc();});
   $('#cams').addEventListener('input',()=>{$('#camsr').value=Math.min(1000,$('#cams').value);calc();});
   $('#camsr').addEventListener('input',()=>{$('#cams').value=$('#camsr').value;calc();});

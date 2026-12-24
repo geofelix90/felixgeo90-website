@@ -8,7 +8,7 @@ FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3
 TOOLS=[
  dict(slug='cctv-storage',tab='CCTV storage',title='CCTV Storage Calculator: 120-Day Retention, RAID & Failover | Felix George',
   h1='CCTV storage calculator',kicker='TOOL 01 · CCTV STORAGE',
-  desc='Free CCTV storage calculator for 120-day retention. Cameras and bitrate, 8/16/24/48-bay units, RAID 5/6 groups, global hot spares, a 30-day failover unit and ANPR capture storage, with a full HDD schedule.',
+  desc='Free CCTV storage calculator for 120-day retention. Cameras and bitrate, NVR and 12 to 102-bay JBOD units, RAID 5/6 groups, global hot spares, a 30-day failover unit and ANPR capture storage, with a full HDD schedule.',
   lead='Size CCTV storage the way design submittals do: recording space per camera, data disks after formatting loss, RAID groups, global hot spares, a 30-day failover unit and ANPR storage, unit by unit.',
   faq=[('How much storage does a Full HD camera need for 120 days?','At 2.5 Mbps recording 24 hours a day, one camera needs about 3.09 TB for 120 days, using the common submittal method of dividing by 1024 twice.'),
        ('What is a failover storage unit?','A standby unit that takes over recording if any one storage unit fails. It is sized for the cameras of the largest unit, usually for a shorter retention such as 30 days.'),

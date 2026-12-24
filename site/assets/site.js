@@ -72,12 +72,27 @@
     })();
   }
 
+  // Live subscriber count: YouTube's own Subscribe button, only after cookies are accepted
+  const ys = $('#ytSubs');
+  const liveSubs = () => {
+    let ok = false; try { ok = localStorage.getItem('fg-consent') === 'yes'; } catch (e) {}
+    if (!ok || !ys || ys.dataset.live) return;
+    ys.dataset.live = '1';
+    const b = document.createElement('div'); b.className = 'g-ytsubscribe';
+    b.dataset.channelid = ys.dataset.channel; b.dataset.layout = 'default'; b.dataset.count = 'default';
+    ys.replaceChildren(b);
+    const sc = document.createElement('script'); sc.src = 'https://apis.google.com/js/platform.js'; sc.async = true;
+    sc.onerror = () => { ys.textContent = '232 subscribers'; };
+    document.body.appendChild(sc);
+  };
+  liveSubs(); window.addEventListener('fg-consent', liveSubs);
+
   // YouTube: load the uploads playlist only when clicked (no YouTube cookies before that)
   const yp = $('#ytPlay');
   if (yp) yp.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UUJsxLS-s-shlASIOcDh8f4g&autoplay=1&rel=0';
-    f.title = 'Felixtechtips latest videos'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.title = 'Latest videos from Felix George'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     yp.replaceChildren(f); yp.style.cursor = 'default';
     if (window.gtag) gtag('event', 'youtube_play');
   }, { once: true });
