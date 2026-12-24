@@ -55,7 +55,7 @@
     $('#kunits').textContent=units;$('#kunitsl').textContent=`${f(v('unit'))} kW units (${need} needed + ${red===9?need+' for 2N':red+' spare'})`;
     const avg=it/Math.max(1,v('racks'));$('#kdens').textContent=f(avg,1);
     $('#sum').textContent=`${v('racks')} racks × ${v('kw')} kW at ${v('util')}% · ΔT ${v('dt')} °C`;
-    const parts=[['IT equipment',it,'#0F766E'],['Other heat',oth,'#94A3B8'],['Design margin',load-base,'#F59E0B']];
+    const parts=[['IT equipment',it,'#1d3fd9'],['Other heat',oth,'#94A3B8'],['Design margin',load-base,'#F59E0B']];
     $('#bars').innerHTML=parts.map(([n,x,c])=>`<div class="b"><span>${n}</span><div class="t"><i style="width:${x/load*100}%;background:${c}"></i></div><span>${f(x,1)} kW</span></div>`).join('');
     const d=v('kw');$('#dens').innerHTML=d<=10?`<b>${d} kW per rack</b> is typical air-cooled density; perimeter CRAH or in-row units with containment work well.`:d<=25?`<b>${d} kW per rack</b> is high density for air. Plan containment, in-row or rear-door cooling, and check the airflow per rack.`:`<b>${d} kW per rack</b> is beyond comfortable air cooling. Look at rear-door heat exchangers or direct-to-chip liquid cooling.`;
   }

@@ -4,7 +4,7 @@ import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.join(HERE,'..','site')
 SITE='https://felixgeo90.com'
-FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E"
+FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3fd9'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E"
 TOOLS=[
  dict(slug='cctv-storage',tab='CCTV storage',title='CCTV Storage Calculator: 120-Day Retention, RAID & Failover | Felix George',
   h1='CCTV storage calculator',kicker='TOOL 01 · CCTV STORAGE',
@@ -72,7 +72,7 @@ def page(t):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#F2EFE6">
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <link rel="canonical" href="{url}">
@@ -82,8 +82,8 @@ def page(t):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
 <link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=20261214g">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261224r">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -91,7 +91,7 @@ def page(t):
 <header class="nav"><div class="wrap">
   <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
   <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../#expertise">Expertise</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
-  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 <nav class="drawer" aria-label="Mobile"><a href="../../">Home</a>{drawer}<a href="../../insights/">Insights</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
 <main>
@@ -113,9 +113,9 @@ def page(t):
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@felixtechtips99" target="_blank" rel="noopener">YouTube</a> · <a href="../../privacy/">Privacy</a></span></div></footer>
-<script src="../../assets/site.js?v=20261214g" defer></script>
+<script src="../../assets/site.js?v=20261224r" defer></script>
 <script src="../../assets/share.js?v=20261214g" defer></script>
-<script src="../../assets/tool-anim.js?v=20261214g" defer></script>
+<script src="../../assets/tool-anim.js?v=20261224r" defer></script>
 </body>
 </html>
 '''
