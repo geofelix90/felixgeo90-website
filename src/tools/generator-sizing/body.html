@@ -47,6 +47,21 @@
     </div>
   </div>
 </div>
+<section class="wrap prose" style="padding:10px 24px 40px;max-width:860px">
+  <h2>Worked example: a 400 kW IT load in Qatar</h2>
+  <p>These are the calculator's starting values, with the set size changed to 630 kVA. The percentages are assumptions; use your own equipment data.</p>
+  <ol>
+    <li><b>UPS input:</b> 400 kW IT ÷ 0.95 efficiency × 1.10 for battery recharge = <b>463 kW</b></li>
+    <li><b>Running load:</b> 463 + 220 cooling + 30 other = <b>713 kW</b></li>
+    <li><b>Convert to kVA:</b> 713 ÷ 0.8 power factor = <b>891 kVA</b></li>
+    <li><b>Add 15% margin:</b> 891 × 1.15 = 1,025 kVA</li>
+    <li><b>Derate 10% for heat:</b> 1,025 ÷ 0.90 = <b>1,139 kVA required</b></li>
+    <li><b>Choose sets:</b> 1,139 ÷ 630 = 1.8, so 2 sets carry the load. N+1 means <b>3 × 630 kVA</b>.</li>
+    <li><b>Check loading:</b> with all three running, each is at about 52% of its derated rating. With one out, the other two are at about 79%.</li>
+    <li><b>Fuel:</b> 713 kW × 0.27 L/kWh ≈ 193 L an hour, about <b>4,600 litres for 24 hours</b>. Check the fuel rate at your actual load on the datasheet.</li>
+  </ol>
+  <p>Two checks this sum does not cover: the largest step load when the generators pick up (chiller and pump starts), and UPS harmonics. Confirm both with the generator supplier.</p>
+</section>
 <script>
 (function(){
   const $=s=>document.querySelector(s),v=id=>+$('#'+id).value||0,f=(n,d=0)=>n.toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});

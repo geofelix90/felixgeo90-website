@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag --><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});</script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJFJDZ56"></script><script>gtag('js',new Date());</script><!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050816">
+<title>Is Direct-to-Chip Liquid Cooling Reliable for 100 kW AI Racks? | Felix George</title>
+<meta name="description" content="Direct-to-chip cooling can run non-stop AI training, if it is designed for failure: CDU demarcation, thermal inertia, active pump redundancy and clean coolant.">
+<link rel="canonical" href="https://felixgeo90.com/insights/direct-to-chip-cooling-reliability-ai-racks/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Felix George">
+<meta property="og:title" content="Is Direct-to-Chip Liquid Cooling Reliable for 100 kW AI Racks? | Felix George"><meta property="og:description" content="Direct-to-chip cooling can run non-stop AI training, if it is designed for failure: CDU demarcation, thermal inertia, active pump redundancy and clean coolant.">
+<meta property="og:url" content="https://felixgeo90.com/insights/direct-to-chip-cooling-reliability-ai-racks/"><meta property="og:image" content="https://felixgeo90.com/assets/og-brand.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="author" content="Felix George">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EFG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214c"><link rel="stylesheet" href="../../assets/fx.css?v=4" media="screen">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Is direct-to-chip liquid cooling reliable enough for 100 kW AI racks?", "description": "Direct-to-chip cooling can run non-stop AI training, if it is designed for failure: CDU demarcation, thermal inertia, active pump redundancy and clean coolant.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "@id": "https://felixgeo90.com/#person", "name": "Felix George", "url": "https://felixgeo90.com/", "jobTitle": "Technical Lead – Critical Infrastructure"}, "publisher": {"@type": "Person", "@id": "https://felixgeo90.com/#person", "name": "Felix George", "url": "https://felixgeo90.com/", "jobTitle": "Technical Lead – Critical Infrastructure"}, "mainEntityOfPage": "https://felixgeo90.com/insights/direct-to-chip-cooling-reliability-ai-racks/", "image": "https://felixgeo90.com/assets/og-brand.png", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://felixgeo90.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://felixgeo90.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "Is Direct-to-Chip Liquid Cooling Reliable for 100 kW AI Racks?", "item": "https://felixgeo90.com/insights/direct-to-chip-cooling-reliability-ai-racks/"}]}]</script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="">Felix George</a>
+  <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
+  <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<nav class="drawer" aria-label="Mobile"><a href="../../">Home</a><a href="../../insights/">Insights</a><a href="../../#tools">Engineering tools</a><a href="https://wa.me/97450956455">Chat on WhatsApp</a></nav>
+<main>
+<article class="post-art">
+<div class="wrap narrow">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Insights</a> / Article</nav>
+  <div class="eyebrow">LIQUID COOLING · RELIABILITY</div>
+  <h1>Is direct-to-chip liquid cooling reliable enough for 100 kW AI racks?</h1>
+  <div class="byline"><img src="../../assets/felix-george.jpg" alt=""><div><b>Felix George</b><span>Technical Lead – Critical Infrastructure · <time datetime="2026-12-24">24 December 2026</time></span></div></div>
+  <div class="prose"><p class="intro">It can be, but not by default. Reliability comes from how the loop behaves in the seconds after something fails, more than from the cold plate itself.</p>
+<h2>Why the margin is so small</h2>
+<p>A 100 kW rack puts its heat into a small volume of moving coolant. With water and a 10 K temperature rise, carrying 100 kW needs about 2.4 litres a second (100 ÷ (4.19 × 10)), or roughly 143 litres a minute. Glycol mixtures need more. Stop that flow and the chips have very little to fall back on.</p>
+<p>The ASHRAE TC 9.9 bulletin on cold plate resiliency cites research where processors started throttling as little as <b>23 seconds</b> after a coolant distribution unit (CDU) pump failed. That was with medium-power processors, not today's high-power GPUs, so I would not plan on having longer than that. Diesel generators, and any manual response, do not fit comfortably inside that window.</p>
+<h2>What makes it reliable</h2>
+<p>The design recommendations in that bulletin are a good checklist:</p>
+<ul>
+<li><b>Separate the loops with a CDU.</b> The facility water and the coolant that reaches the IT equipment have different quality and pressure needs.</li>
+<li><b>Add thermal inertia.</b> Put the pumps on UPS, and use thermal storage or buffer tanks to bridge the time until generators and chillers are back.</li>
+<li><b>Use active redundancy on the pumps.</b> The spare pump should already be running and simply speed up. ITE makers have seen coolant temperature jump by as much as 27 °C during a pump changeover without it.</li>
+<li><b>Model the transients.</b> Where there is no test data, simulate what happens to flow and temperature when a component drops out.</li>
+<li><b>Follow the IT maker's limits</b> for supply temperature, flow, pressure, coolant quality and wetted materials.</li>
+<li><b>Consider cooler coolant for the densest zone.</b> A lower supply temperature can add ride-through time before throttling starts.</li>
+</ul>
+<h2>Operations matter as much as design</h2>
+<ul>
+<li><b>Coolant quality.</b> Cold plate channels can be 50 microns or smaller, so filtration and chemistry need a named owner and regular testing.</li>
+<li><b>Commissioning.</b> Test hydraulically and thermally, with thermal test vehicles or real IT equipment. Load banks alone may not behave like the final racks.</li>
+<li><b>Workload steps.</b> Ramp large jobs up and down in blocks, so the cooling plant can keep up.</li>
+<li><b>Load migration.</b> Where another site is available, plan the move against the real time-to-throttle.</li>
+</ul>
+<h2>Do not forget the air side</h2>
+<p>Cold plates do not capture all the heat. If a 100 kW rack sends 80% to liquid (an example figure; ask the maker for yours), 20 kW still has to be removed by air. That is a dense air-cooled rack in its own right.</p>
+<h2>Questions to ask before you sign off</h2>
+<ul>
+<li>How many seconds do we have at full load if flow stops, according to the IT maker?</li>
+<li>Which parts of the loop are on UPS, and has a changeover been tested under load?</li>
+<li>Can we isolate one leaking branch without stopping the others?</li>
+<li>Who owns coolant chemistry, and how often is it tested?</li>
+</ul>
+<p>Training jobs can usually restart from a checkpoint, but a stopped cluster is still expensive. Decide how much interruption the business can accept, then design the cooling to match.</p>
+<p><small>Source for the recommendations and test figures: T. Davidson, D. Quirk, J. Seter and D. Demetriou, “Liquid Cooling: Resiliency Guidance for Cold Plate Deployments”, <a href="https://dlbassociates.com/publications/2024-12-liquid-cooling-resiliency-cold-plate-deployments-a4fb5a13b968.pdf" target="_blank" rel="noopener">ASHRAE Journal, December 2024</a>, summarising the ASHRAE TC 9.9 technical bulletin.</small></p></div>
+  <a class="card toolcta" href="../../tools/rack-heat-load/"><span class="tag">TRY THE TOOL</span><b>Rack heat load calculator →</b><span>Turn rack kW into heat load, tons, airflow and cooling unit count.</span></a>
+  <p class="orig">Questions or a different method on your projects? <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
+  
+</div>
+</article>
+</main>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="../../">Home</a> · <a href="../../insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@FelixGeorgeDC" target="_blank" rel="noopener">YouTube</a> · <a href="../../privacy/">Privacy</a></span></div></footer>
+<script src="../../assets/site.js?v=20261214c" defer></script>
+<script src="../../assets/fx.js?v=1" defer></script>
+<script src="../../assets/updates.js?v=1" defer></script>
+<script src="../../assets/consent.js?v=1" defer></script>
+</body>
+</html>

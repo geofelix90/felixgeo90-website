@@ -117,6 +117,43 @@ ARTICLES = [
 <h2>Check the bitrate first</h2>
 <p>Everything above scales with bitrate. If the real bitrate is 20% higher than designed, the storage is 20% short, for every camera, for the whole retention period. Confirm it with the camera's own figures for the actual scene before the design is final.</p>
 <p><b>How do you size CCTV storage on your projects?</b></p>'''),
+ dict(slug='direct-to-chip-cooling-reliability-ai-racks', date='2026-12-24', part=None, urn=None,
+  tag='LIQUID COOLING · RELIABILITY', title='Is direct-to-chip liquid cooling reliable enough for 100 kW AI racks?',
+  seo='Is Direct-to-Chip Liquid Cooling Reliable for 100 kW AI Racks?',
+  desc='Direct-to-chip cooling can run non-stop AI training, if it is designed for failure: CDU demarcation, thermal inertia, active pump redundancy and clean coolant.',
+  tool=('rack-heat-load', 'Rack heat load calculator', 'Turn rack kW into heat load, tons, airflow and cooling unit count.'),
+  body='''<p class="intro">It can be, but not by default. Reliability comes from how the loop behaves in the seconds after something fails, more than from the cold plate itself.</p>
+<h2>Why the margin is so small</h2>
+<p>A 100 kW rack puts its heat into a small volume of moving coolant. With water and a 10 K temperature rise, carrying 100 kW needs about 2.4 litres a second (100 ÷ (4.19 × 10)), or roughly 143 litres a minute. Glycol mixtures need more. Stop that flow and the chips have very little to fall back on.</p>
+<p>The ASHRAE TC 9.9 bulletin on cold plate resiliency cites research where processors started throttling as little as <b>23 seconds</b> after a coolant distribution unit (CDU) pump failed. That was with medium-power processors, not today's high-power GPUs, so I would not plan on having longer than that. Diesel generators, and any manual response, do not fit comfortably inside that window.</p>
+<h2>What makes it reliable</h2>
+<p>The design recommendations in that bulletin are a good checklist:</p>
+<ul>
+<li><b>Separate the loops with a CDU.</b> The facility water and the coolant that reaches the IT equipment have different quality and pressure needs.</li>
+<li><b>Add thermal inertia.</b> Put the pumps on UPS, and use thermal storage or buffer tanks to bridge the time until generators and chillers are back.</li>
+<li><b>Use active redundancy on the pumps.</b> The spare pump should already be running and simply speed up. ITE makers have seen coolant temperature jump by as much as 27 °C during a pump changeover without it.</li>
+<li><b>Model the transients.</b> Where there is no test data, simulate what happens to flow and temperature when a component drops out.</li>
+<li><b>Follow the IT maker's limits</b> for supply temperature, flow, pressure, coolant quality and wetted materials.</li>
+<li><b>Consider cooler coolant for the densest zone.</b> A lower supply temperature can add ride-through time before throttling starts.</li>
+</ul>
+<h2>Operations matter as much as design</h2>
+<ul>
+<li><b>Coolant quality.</b> Cold plate channels can be 50 microns or smaller, so filtration and chemistry need a named owner and regular testing.</li>
+<li><b>Commissioning.</b> Test hydraulically and thermally, with thermal test vehicles or real IT equipment. Load banks alone may not behave like the final racks.</li>
+<li><b>Workload steps.</b> Ramp large jobs up and down in blocks, so the cooling plant can keep up.</li>
+<li><b>Load migration.</b> Where another site is available, plan the move against the real time-to-throttle.</li>
+</ul>
+<h2>Do not forget the air side</h2>
+<p>Cold plates do not capture all the heat. If a 100 kW rack sends 80% to liquid (an example figure; ask the maker for yours), 20 kW still has to be removed by air. That is a dense air-cooled rack in its own right.</p>
+<h2>Questions to ask before you sign off</h2>
+<ul>
+<li>How many seconds do we have at full load if flow stops, according to the IT maker?</li>
+<li>Which parts of the loop are on UPS, and has a changeover been tested under load?</li>
+<li>Can we isolate one leaking branch without stopping the others?</li>
+<li>Who owns coolant chemistry, and how often is it tested?</li>
+</ul>
+<p>Training jobs can usually restart from a checkpoint, but a stopped cluster is still expensive. Decide how much interruption the business can accept, then design the cooling to match.</p>
+<p><small>Source for the recommendations and test figures: T. Davidson, D. Quirk, J. Seter and D. Demetriou, “Liquid Cooling: Resiliency Guidance for Cold Plate Deployments”, <a href="https://dlbassociates.com/publications/2024-12-liquid-cooling-resiliency-cold-plate-deployments-a4fb5a13b968.pdf" target="_blank" rel="noopener">ASHRAE Journal, December 2024</a>, summarising the ASHRAE TC 9.9 technical bulletin.</small></p>'''),
 ]
 SERIES = 'Data center cooling series'
 
