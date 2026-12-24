@@ -72,24 +72,24 @@ def page(t):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#050816">
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Felix George">
 <meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-brand.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/assets/og-brand.png">
 <link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=20261214g">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=20261214g"><link rel="stylesheet" href="../../assets/fx.css?v=1" media="screen">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
 <div class="progress"></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="../../"><img src="../../assets/felix-george.jpg" alt="">Felix George</a>
+  <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="">Felix George</a>
   <nav class="links" aria-label="Main"><a href="../../#explore">3D data center</a><a href="../../#tools">Tools</a><a href="../../#expertise">Expertise</a><a href="../../insights/">Insights</a><a href="../../#github">GitHub</a><a href="../../#contact">Contact</a></nav>
   <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
@@ -116,6 +116,7 @@ def page(t):
 <script src="../../assets/site.js?v=20261214g" defer></script>
 <script src="../../assets/share.js?v=20261214g" defer></script>
 <script src="../../assets/tool-anim.js?v=20261214g" defer></script>
+<script src="../../assets/fx.js?v=1" defer></script>
 </body>
 </html>
 '''

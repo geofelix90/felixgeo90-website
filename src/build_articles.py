@@ -131,24 +131,24 @@ def shell(title, desc, url, body, ld, depth, og_type='article'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#050816">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Felix George">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-image.jpg">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-brand.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="author" content="Felix George">
 <link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}assets/site.css?v={V}">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/site.css?v={V}"><link rel="stylesheet" href="{up}assets/fx.css?v=4" media="screen">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <div class="progress"></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="{up}"><img src="{up}assets/felix-george.jpg" alt="">Felix George</a>
+  <a class="brand" href="{up}"><img src="{up}assets/logo.svg" alt="">Felix George</a>
   <nav class="links" aria-label="Main"><a href="{up}#explore">3D data center</a><a href="{up}#tools">Tools</a><a href="{up}insights/">Insights</a><a href="{up}#github">GitHub</a><a href="{up}#contact">Contact</a></nav>
   <div style="display:flex;gap:10px;align-items:center"><a class="btn pri sm" href="https://wa.me/97450956455">Let's talk</a><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
@@ -156,8 +156,10 @@ def shell(title, desc, url, body, ld, depth, og_type='article'):
 <main>
 {body}
 </main>
-<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="{up}">Home</a> · <a href="{up}insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@felixtechtips99" target="_blank" rel="noopener">YouTube</a> · <a href="{up}privacy/">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Felix George · Doha, Qatar</span><span><a href="{up}">Home</a> · <a href="{up}insights/">Insights</a> · <a href="https://www.linkedin.com/in/felixgeorge90/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/geofelix90" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.youtube.com/@FelixGeorgeDC" target="_blank" rel="noopener">YouTube</a> · <a href="{up}privacy/">Privacy</a></span></div></footer>
 <script src="{up}assets/site.js?v={V}" defer></script>
+<script src="{up}assets/fx.js?v=1" defer></script>
+<script src="{up}assets/updates.js?v=1" defer></script>
 </body>
 </html>
 '''
@@ -172,7 +174,7 @@ def article_page(a, i):
     nxt = SER[j + 1] if 0 <= j < len(SER) - 1 else None
     slug, tname, tdesc = a['tool']
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": a['title'], "description": a['desc'], "datePublished": a['date'], "dateModified": a['date'],
-           "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": url, "image": SITE + "/assets/og-image.jpg", "inLanguage": "en"},
+           "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": url, "image": SITE + "/assets/og-brand.png", "inLanguage": "en"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": SITE + "/insights/"}, {"@type": "ListItem", "position": 3, "name": a['seo'], "item": url}]}]
     if a['part']: ld[0]["isPartOf"] = {"@type": "CreativeWorkSeries", "name": SERIES}
     pn = ''
@@ -204,7 +206,7 @@ def index_page():
   <h1>Notes on data center cooling, power, CCTV and design.</h1>
   <p class="lead" style="margin-top:16px">Short, practical articles from the field. Newest first, including the five-part {SERIES.lower()}.</p>
 </div></section>
-<section class="wrap" style="padding:20px 24px 80px"><div class="grid g3">{cards}</div></section>'''
+<section class="wrap" style="padding:20px 24px 80px"><div class="grid g3">{cards}</div><div id="updates"></div></section>'''
     return shell('Insights: Data Center Cooling, Power & Design Articles | Felix George', 'Practical articles on data center PUE, containment, setpoints, free cooling, liquid cooling for AI racks and CCTV storage sizing, by Felix George in Doha, Qatar.', url, body, ld, 1, 'website')
 
 os.makedirs(OUT, exist_ok=True)

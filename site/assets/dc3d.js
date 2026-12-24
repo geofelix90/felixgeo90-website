@@ -13,7 +13,7 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.82;
+  renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   host.prepend(renderer.domElement);
@@ -99,16 +99,16 @@
   });
   const chillSide = tex(512, 256, (g, w, h) => { g.fillStyle = '#dfe5ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#8f9fae'; for (let x = 10; x < w - 10; x += 5) g.fillRect(x, 20, 2, h - 40); g.strokeStyle = '#d5dde5'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12); });
   const fanGuard = tex(256, 256, (g, w, h) => { g.fillStyle = '#1f2937'; g.fillRect(0, 0, w, h); g.strokeStyle = '#9ca3af'; g.lineWidth = 3; for (let r = 20; r < 128; r += 16) { g.beginPath(); g.arc(128, 128, r, 0, 7); g.stroke(); } for (let a = 0; a < 8; a++) { g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.cos(a * Math.PI / 4) * 124, 128 + Math.sin(a * Math.PI / 4) * 124); g.stroke(); } });
-  const floorTex = tex(256, 256, (g, w, h) => { g.fillStyle = '#eef2f5'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b9c5d0'; g.lineWidth = 4; g.strokeRect(1, 1, w - 2, h - 2); g.fillStyle = 'rgba(0,0,0,.02)'; g.fillRect(8, 8, w - 16, h - 16); }, [16, 15]);
-  const perfTex = tex(256, 256, (g, w, h) => { g.fillStyle = '#e3e9ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#8193a5'; for (let y = 14; y < h; y += 12) for (let x = 14; x < w; x += 12) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); } g.strokeStyle = '#cfd8e1'; g.lineWidth = 3; g.strokeRect(1, 1, w - 2, h - 2); });
-  const slabTex = tex(256, 256, (g, w, h) => { g.fillStyle = '#cdd6de'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.025})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [8, 6]);
+  const floorTex = tex(256, 256, (g, w, h) => { g.fillStyle = '#2b3558'; g.fillRect(0, 0, w, h); g.strokeStyle = '#5566a0'; g.lineWidth = 4; g.strokeRect(1, 1, w - 2, h - 2); g.fillStyle = 'rgba(0,0,0,.02)'; g.fillRect(8, 8, w - 16, h - 16); }, [16, 15]);
+  const perfTex = tex(256, 256, (g, w, h) => { g.fillStyle = '#39466e'; g.fillRect(0, 0, w, h); g.fillStyle = '#0d1330'; for (let y = 14; y < h; y += 12) for (let x = 14; x < w; x += 12) { g.beginPath(); g.arc(x, y, 3.2, 0, 7); g.fill(); } g.strokeStyle = '#cfd8e1'; g.lineWidth = 3; g.strokeRect(1, 1, w - 2, h - 2); });
+  const slabTex = tex(256, 256, (g, w, h) => { g.fillStyle = '#131a36'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(90,120,220,.35)'; g.lineWidth = 2; g.strokeRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(150,170,255,${Math.random() * 0.08})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [8, 6]);
   const cylTex = tex(128, 256, (g, w, h) => { g.fillStyle = '#b91c1c'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.fillRect(0, h * 0.45, w, 30); g.fillStyle = '#b91c1c'; g.font = 'bold 18px sans-serif'; g.fillText('FM-200', 18, h * 0.45 + 22); });
 
   // ---------- materials ----------
   const S = (o) => new T.MeshStandardMaterial(Object.assign({ roughness: 0.6, metalness: 0.1, envMapIntensity: 0.55 }, o));
   const M = {
     slab: S({ map: slabTex, roughness: 0.95 }), floor: S({ map: floorTex, roughness: 0.55 }), perf: S({ map: perfTex, roughness: 0.6 }),
-    wall: S({ color: 0xc9d3dc, roughness: 0.9 }), glassWall: new T.MeshPhysicalMaterial({ color: 0xcfe9f1, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0, envMapIntensity: 1.2, depthWrite: false }),
+    wall: S({ color: 0x26305a, roughness: 0.8, metalness: 0.2 }), glassWall: new T.MeshPhysicalMaterial({ color: 0xcfe9f1, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0, envMapIntensity: 1.2, depthWrite: false }),
     rack: S({ color: 0x18212d, roughness: 0.45, metalness: 0.35 }), rackFront: S({ map: rackFront, roughness: 0.5, metalness: 0.3 }), rackBack: S({ map: rackBack, roughness: 0.6, metalness: 0.3 }), rackSide: S({ map: sidePanel, roughness: 0.45, metalness: 0.35 }),
     white: S({ color: 0xe6ebef, roughness: 0.45, metalness: 0.15 }), crahFront: S({ map: crahFront, roughness: 0.45 }), upsFront: S({ map: upsFront, roughness: 0.4 }),
     batt: S({ color: 0x2a3646, roughness: 0.5, metalness: 0.3 }), battFront: S({ map: battFront, roughness: 0.5, metalness: 0.3 }),
@@ -150,7 +150,9 @@
   function slot(parent) { const s = new T.Group(); s.userData.slot = true; s.userData.on = 1; parent.add(s); return s; }
 
   // ---------- site ----------
-  box(28, 0.5, 19, M.slab, 0, -0.25, 0.4, root, { cast: false });
+  box(20.6, 0.5, 15.6, M.slab, 0.6, -0.25, 0.1, root, { cast: false });
+  { const e = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(20.62, 0.5, 15.62)), new T.LineBasicMaterial({ color: 0x38e8ff })); e.position.set(0.6, -0.25, 0.1); root.add(e); }
+  { const r1 = new T.PointLight(0x38e8ff, 0.9, 16); r1.position.set(-9, 3, 6); scene.add(r1); const r2 = new T.PointLight(0xff5ca8, 0.8, 16); r2.position.set(10, 3, -7); scene.add(r2); }
   box(10.2, 0.16, 9.4, M.floor, -1.4, 0.08, -1.3, root, { cast: false });           // raised floor
   const RW = 0.6, RH = 2.0, RD = 1.1, N = 8, PITCH = 0.62, x0 = -1.4 - (N - 1) * PITCH / 2;
   [-2.05, 2.05].forEach(z => { for (let i = 0; i < N; i++) { const t = box(0.6, 0.012, 0.6, M.perf, x0 + i * PITCH, 0.166, z, root, { cast: false }); t.userData.noEdge = true; } }); // perforated tiles, cold aisles
@@ -249,6 +251,94 @@
     head.add(body, hood, lens); head.userData.phase = i * 1.7; head.userData.base = Math.atan2(z, x); cctv.add(head); heads.push(head);
   });
   pickable('cctv', cctv);
+
+  // ---------- realism: cabling, pipework, utility, people ----------
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.userData.noEdge = true; (parent || root).add(m); return m; };
+  const flows = [];
+  function flowRun(points, color, radius, speed, tag) {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 8; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0, 0, 64, 8); g.fillStyle = '#fff'; g.fillRect(0, 0, 26, 8);
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = new T.Vector3(...points[i]), b = new T.Vector3(...points[i + 1]), len = a.distanceTo(b);
+      const t2 = new T.CanvasTexture(c); t2.wrapS = t2.wrapT = T.RepeatWrapping; t2.repeat.set(1, len * 1.6); t2.rotation = 0;
+      const c2 = document.createElement('canvas'); c2.width = 8; c2.height = 64; const q = c2.getContext('2d'); q.fillStyle = '#333'; q.fillRect(0, 0, 8, 64); q.fillStyle = '#fff'; q.fillRect(0, 0, 8, 26);
+      t2.image = c2; t2.needsUpdate = true;
+      const m = new T.MeshBasicMaterial({ map: t2, color });
+      const seg = mesh(new T.CylinderGeometry(radius, radius, len, 10), m, 0, 0, 0); seg.castShadow = false;
+      seg.position.copy(a).lerp(b, 0.5); seg.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+      mesh(new T.SphereGeometry(radius * 1.25, 10, 10), M.steel, b.x, b.y, b.z);
+      flows.push({ m, t: t2, speed, color: new T.Color(color), tag });
+    }
+  }
+  // chilled water: supply (blue) and return (red)
+  flowRun([[-0.1, 0.34, 4.75], [-5.75, 0.34, 4.75], [-5.75, 0.34, -4.75], [2.2, 0.34, -4.75]], 0x29b6ff, 0.085, 0.8, 'water');
+  flowRun([[2.2, 0.34, -4.5], [-5.45, 0.34, -4.5], [-5.45, 0.34, 4.45], [-0.1, 0.34, 4.45]], 0xff6a5c, 0.085, 0.8, 'water');
+  // utility transformer and incoming feed
+  const tx = new T.Group(); root.add(tx);
+  box(1.5, 1.3, 1.2, M.gen, -8.2, 0.8, 1.6, tx);
+  for (let i = 0; i < 9; i++) { box(0.06, 1.05, 0.28, M.steel, -8.8 + i * 0.15, 0.75, 2.32, tx); box(0.06, 1.05, 0.28, M.steel, -8.8 + i * 0.15, 0.75, 0.88, tx); }
+  [-8.65, -8.2, -7.75].forEach(x => { for (let k = 0; k < 4; k++) mesh(new T.CylinderGeometry(0.13 - k * 0.012, 0.13 - k * 0.012, 0.06, 14), M.camBody, x, 1.52 + k * 0.1, 1.6, tx); });
+  const txLamp = mesh(new T.SphereGeometry(0.14, 14, 14), new T.MeshBasicMaterial({ color: 0x22ff88 }), -7.6, 1.62, 2.1, tx);
+  flowRun([[-7.45, 0.24, 1.6], [-5.0, 0.24, 2.6], [4.0, 0.24, 2.6], [4.0, 0.24, -0.1]], 0x38e8ff, 0.055, 1.6, 'utility');
+  flowRun([[4.7, 0.2, 5.6], [4.55, 0.2, 2.0], [5.6, 0.2, 0.9], [6.2, 0.2, -0.15]], 0xffb443, 0.06, 1.8, 'gen');
+  // cable droppers from the trays into every rack, with top-of-rack vents
+  [-1.05, 1.05].forEach((z, row) => { for (let i = 0; i < N; i++) { const x = x0 + i * PITCH;
+    mesh(new T.CylinderGeometry(0.028, 0.028, 0.46, 8), row ? M.trayB : M.trayA, x, RH + 0.39, z, racks);
+    for (let k = 0; k < 4; k++) mesh(new T.BoxGeometry(0.42, 0.02, 0.07), M.steel, x, RH + 0.175, z - 0.33 + k * 0.22, racks); } });
+  // live server LEDs
+  const sLed = [0x38ffb0, 0x38e8ff, 0xffb443, 0x8b7cff].map(c => new T.MeshBasicMaterial({ color: c })), leds = [];
+  [-1.05, 1.05].forEach(z => { const out = z < 0 ? -1 : 1; for (let i = 0; i < N; i++) for (let k = 0; k < 14; k++) {
+    const l = mesh(new T.PlaneGeometry(0.05, 0.022), sLed[(i + k) % 4], x0 + i * PITCH - 0.18 + (k % 3) * 0.07, 0.35 + k * 0.125, z + out * (RD / 2 + 0.014), racks); l.rotation.y = out < 0 ? Math.PI : 0; l.userData.keepMat = true; l.castShadow = false; leds.push(l); } });
+  // CRAH top fans
+  crahSlots.forEach(sl => { const x = sl.children[0].position.x; [-0.45, 0.45].forEach(dx => {
+    mesh(new T.CylinderGeometry(0.33, 0.33, 0.08, 28, 1, true), M.steel, x + dx, 2.42, -5.45, sl);
+    const hub = new T.Group(); hub.position.set(x + dx, 2.42, -5.45); sl.add(hub);
+    for (let k = 0; k < 5; k++) { const arm = new T.Group(); arm.rotation.y = k * Math.PI * 0.4; const bl = mesh(new T.BoxGeometry(0.28, 0.02, 0.09), M.blade, 0.14, 0, 0, arm); bl.userData.keepMat = true; hub.add(arm); }
+    fans.push(hub); }); });
+  // generator detail: silencer, radiator grille, exhaust smoke
+  const smoke = [], smokeMat = () => new T.SpriteMaterial({ color: 0xb9c2dd, transparent: true, opacity: 0, depthWrite: false });
+  genSlots.forEach((sl, gi) => { const b0 = sl.children[0].position, x = b0.x, z = b0.z;
+    const mf = mesh(new T.CylinderGeometry(0.2, 0.2, 1.1, 18), M.steel, x + 0.55, 1.78, z, sl); mf.rotation.z = Math.PI / 2;
+    for (let k = 0; k < 7; k++) mesh(new T.BoxGeometry(0.04, 0.95, 0.07), M.steel, x - 1.62, 0.78, z - 0.45 + k * 0.15, sl);
+    for (let k = 0; k < 7; k++) { const sp = new T.Sprite(smokeMat()); sp.userData = { gi, t: k / 7, x: x + 1.2, z }; root.add(sp); smoke.push(sp); } });
+  // technician on patrol
+  const tech = new T.Group(); root.add(tech);
+  const vest = S({ color: 0xd9f23a, roughness: 0.7 }), trouser = S({ color: 0x27324a, roughness: 0.8 }), skin = S({ color: 0xc58c6a, roughness: 0.8 });
+  const legs = [-0.08, 0.08].map(dx => { const g = new T.Group(); g.position.set(dx, 0.5, 0); mesh(new T.BoxGeometry(0.11, 0.5, 0.13), trouser, 0, -0.25, 0, g); tech.add(g); return g; });
+  mesh(new T.BoxGeometry(0.34, 0.46, 0.2), vest, 0, 0.73, 0, tech); mesh(new T.SphereGeometry(0.12, 16, 16), skin, 0, 1.1, 0, tech); mesh(new T.SphereGeometry(0.14, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), S({ color: 0xffffff }), 0, 1.13, 0, tech);
+  const route = [[-4.2, 2.45], [2.9, 2.45], [2.9, -2.9], [-4.2, -2.9]];
+  // camera view cones
+  const coneMat = new T.MeshBasicMaterial({ color: 0x38e8ff, transparent: true, opacity: 0.07, depthWrite: false, side: T.DoubleSide });
+  heads.forEach(h => { const cone = mesh(new T.ConeGeometry(0.75, 2.6, 24, 1, true), coneMat, 1.55, -0.55, 0, h); cone.rotation.z = Math.PI / 2 - 0.4; cone.userData.keepMat = true; cone.castShadow = false; cone.raycast = () => {}; });
+  // fire beacon
+  const beacon = mesh(new T.SphereGeometry(0.11, 14, 14), new T.MeshBasicMaterial({ color: 0xff3344 }), -6.3, 2.72, -4.2);
+
+  // ---------- mains failure simulation ----------
+  const hud = stage.querySelector('.hud'), simBtn = document.createElement('button'), banner = document.createElement('div');
+  simBtn.type = 'button'; simBtn.className = 'simbtn'; simBtn.textContent = '⚡ Simulate mains failure'; (hud || stage).appendChild(simBtn);
+  banner.className = 'simbanner'; banner.setAttribute('aria-live', 'polite'); stage.appendChild(banner);
+  let sim = -1, phase = '';
+  simBtn.addEventListener('click', () => { if (sim < 0) { sim = 0; simBtn.disabled = true; idle = 0; } });
+  const PHASES = [[0, 'bat', 'Utility lost · UPS batteries carry the IT load'], [3.5, 'start', 'Generators starting'], [7, 'genrun', 'Load transferred to generators · UPS recharging'], [12.5, 'back', 'Utility restored · generators cooling down'], [16, '', '']];
+  function stepSim(dt) {
+    if (sim >= 0) { sim += dt; let q = PHASES[0]; PHASES.forEach(x => { if (sim >= x[0]) q = x; }); if (q[1] !== phase) { phase = q[1]; banner.textContent = q[2]; banner.className = 'simbanner' + (phase ? ' show ' + phase : ''); }
+      if (sim >= 16) { sim = -1; simBtn.disabled = false; } }
+    const util = phase === '' || phase === 'back', genOn = phase === 'start' || phase === 'genrun' || phase === 'back', genLoad = phase === 'genrun';
+    txLamp.material.color.setHex(util ? 0x22ff88 : (Math.sin(t * 12) > 0 ? 0xff3344 : 0x551018));
+    flows.forEach(f => { const on = f.tag === 'water' || (f.tag === 'utility' && util) || (f.tag === 'gen' && genLoad);
+      f.t.offset.y -= on ? dt * f.speed : 0; f.m.color.copy(f.color).multiplyScalar(on ? 1 : 0.18); });
+    genSlots.forEach((sl, i) => { const run = genOn && sl.userData.on; sl.position.x = run ? Math.sin(t * 70 + i) * 0.012 : 0; });
+    smoke.forEach(sp => { const sl = genSlots[sp.userData.gi]; sp.userData.t = (sp.userData.t + dt * 0.7) % 1; const u = sp.userData.t, run = genOn && sl.userData.on;
+      sp.position.set(sp.userData.x + u * 0.5, 2.45 + u * 2.2, sp.userData.z - u * 0.3); sp.scale.setScalar(0.25 + u * 0.9); sp.material.map = dot; sp.material.opacity = run ? (1 - u) * 0.55 : 0; });
+    battSlots.forEach(b => b.children.forEach(o => { if (o.isMesh) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.emissive && phase === 'bat') m.emissive.setRGB(0.55 * (0.5 + 0.5 * Math.sin(t * 6)), 0.25, 0); else if (m.emissive && phase !== 'bat' && m.userData.lit) m.emissive.setRGB(0, 0, 0); m.userData.lit = phase === 'bat'; }); }));
+    pulses.forEach(p => p.material = phase === 'bat' || phase === 'start' ? M.amberGlow : (p.userData.b ? M.amberGlow : M.mint));
+  }
+  function stepLife(dt) {
+    leds.forEach(() => {}); for (let i = 0; i < 6; i++) { const l = leds[(Math.random() * leds.length) | 0]; l.visible = !l.visible; }
+    let d = (t * 0.9) % 100; const lens = route.map((a, i) => { const b = route[(i + 1) % 4]; return Math.hypot(b[0] - a[0], b[1] - a[1]); }), total = lens.reduce((a, b) => a + b, 0); d %= total; let i = 0; while (d > lens[i]) d -= lens[i++];
+    const a = route[i], b = route[(i + 1) % 4], u = d / lens[i]; tech.position.set(a[0] + (b[0] - a[0]) * u, 0.16 + Math.abs(Math.sin(t * 7)) * 0.025, a[1] + (b[1] - a[1]) * u); tech.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]);
+    legs.forEach((g, k) => g.rotation.x = Math.sin(t * 7 + k * Math.PI) * 0.55);
+    beacon.material.color.setHex(Math.sin(t * 3) > 0.6 ? 0xff3344 : 0x4a0d14);
+  }
 
   // ---------- airflow ----------
   const PN = reduce ? 0 : 260;
@@ -409,7 +499,7 @@
 
   function resize() {
     const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false);
-    const a = w / h, halfH = Math.max(6.6, 11.6 / a);
+    const a = w / h, halfH = Math.max(6.4, 11.4 / a);
     cam.left = -halfH * a; cam.right = halfH * a; cam.top = halfH; cam.bottom = -halfH; cam.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host); resize();
@@ -430,20 +520,23 @@
       if (Math.abs(p.userData.glow - (p.userData._g || 0)) > 0.005) { setGlow(p, p.userData.glow); p.userData._g = p.userData.glow; }
       const tgt = p.userData.baseY + on * 0.1; p.position.y += (tgt - p.position.y) * 0.15;
     });
+    if (reduce) stepSim(dt);
     if (!reduce) {
       blink += dt; if (blink > 0.16) { blink = 0; const m = ledMats[(Math.random() * 3) | 0]; m.color.setHex(Math.random() < 0.5 ? 0x0f3a35 : 0x5eead4); }
       fans.forEach(f => f.rotation.y += dt * 7);
       heads.forEach(h => h.rotation.y = -h.userData.base + Math.PI + Math.sin(t * 0.6 + h.userData.phase) * 0.7);
+      stepSim(dt);
       const bAct = TIERS[tier].bActive;
       pulses.forEach(p => {
         p.userData.t = (p.userData.t + dt * 0.22) % 1; const u = p.userData.t;
         if (p.userData.b) { p.visible = !!bAct; p.position.set(x0 - 0.3 + u * LEN, TY + 0.1, 1.05); }
         else p.position.set(x0 - 0.3 + u * LEN, TY + 0.08, -1.05);
       });
-      stepParticles(dt);
+      stepParticles(dt); stepLife(dt);
       marker.rotation.z += dt * 0.6;
     }
     renderer.render(scene, cam);
   }
+  if (!reduce) pickables.forEach((g, i) => g.position.y = g.userData.baseY + 7 + i * 2.2);
   applyTier(3); stepParticles(0); frame();
 })();

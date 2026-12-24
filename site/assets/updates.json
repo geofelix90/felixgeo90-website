@@ -1,0 +1,66 @@
+{
+ "updated": "2026-12-24",
+ "linkedinFollowers": 10238,
+ "youtubeSubscribers": 232,
+ "youtubeVideos": 13,
+ "posts": [
+  {
+   "date": "2026-12-23",
+   "title": "What each data center Tier actually buys you",
+   "summary": "Tiers I to IV in plain terms. The step from II to III is the distribution path, not only extra equipment.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541526981725581316"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "A one-day check of data hall power",
+   "summary": "Ten checks, from walking the single-line diagram to the last generator test under real load.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7541413276018962432"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "What happens when a data center loses power",
+   "summary": "Utility drop, UPS, transfer switch, generators and the return to utility, step by step.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541164618593894402"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "An Accredited Tier Designer is not a Tier certification",
+   "summary": "ATD is a credential for a person. Tier Certification goes to a facility, and only Uptime Institute can award it.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7541058376823345153"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Data center backup power beyond diesel",
+   "summary": "HVO, battery storage, on-site gas and fuel cells, and why securing power now comes first.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7541050521663750145"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "How data center cooling works: follow the heat",
+   "summary": "Five steps from the server inlet to the chillers and dry coolers outside.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540802252597469186"
+  }
+ ],
+ "videos": [
+  {
+   "date": "2026-12-23",
+   "title": "Data Center Tiers Explained: Tier I to IV in 60 Seconds",
+   "url": "https://www.youtube.com/shorts/BhqzUlPVogA"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Data Center Power Outage: What Happens, Step by Step",
+   "url": "https://www.youtube.com/shorts/m7ui35NYWBs"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "How Data Center Cooling Works, Step by Step",
+   "url": "https://www.youtube.com/shorts/8wDkBfsfxes"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "How Do Data Centers Work? The 60-Second Tour",
+   "url": "https://www.youtube.com/shorts/4BKhTT79vfY"
+  }
+ ]
+}
