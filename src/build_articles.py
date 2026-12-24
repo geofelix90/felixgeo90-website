@@ -86,7 +86,7 @@ ARTICLES = [
  dict(slug='cctv-storage-sizing-120-days-raid-failover', date='2026-12-16', part=None, urn=None,
   tag='CCTV · STORAGE DESIGN', title='How to size CCTV storage for 120 days: RAID, hot spares and a failover unit',
   seo='How to Size CCTV Storage for 120 Days (RAID, Hot Spares, Failover)',
-  desc='A step-by-step method for sizing CCTV storage for 120-day retention: space per camera, real disk capacity, formatting loss, RAID 5/6 groups, global hot spares, a 30-day failover unit and ANPR.',
+  desc='How to size CCTV storage for 120-day retention: space per camera, real disk capacity, RAID 5/6 groups, hot spares and a 30-day failover unit.',
   tool=('cctv-storage', 'CCTV storage calculator', 'Run your own camera count through the same method, unit by unit.'),
   body='''<p class="intro">A CCTV storage submittal looks simple: cameras times bitrate times days. In practice, the number of hard drives depends on five more decisions, and each one can move the total by 10% or more. Here is the method used in design submittals, step by step.</p>
 <h2>Step 1: space per camera</h2>

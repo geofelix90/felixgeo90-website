@@ -1,3 +1,10 @@
 [build]
   publish = "site"
   command = ""
+
+# Send the netlify.app copy of the site to the real domain (avoids duplicate pages)
+[[redirects]]
+  from = "https://taupe-dasik-f5e178d.netlify.app/*"
+  to = "https://felixgeo90.com/:splat"
+  status = 301
+  force = true
