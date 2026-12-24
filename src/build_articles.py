@@ -82,6 +82,7 @@ ARTICLES = [
 <p>Liquid systems can run on warm water. That means more <a href="../free-cooling-economizers-gulf/">free cooling</a> hours and heat that's warm enough to reuse.</p>
 <h2>It isn't all upside</h2>
 <p>Leak risk, fluid management, new skills for the ops team, and mixed air and liquid halls for years to come.</p>
+<p>Next question: <a href="../direct-to-chip-cooling-reliability-ai-racks/">is direct-to-chip liquid cooling reliable enough for 100 kW AI racks?</a></p>
 <p><b>Is your team running liquid cooling yet, or still planning?</b></p>'''),
  dict(slug='cctv-storage-sizing-120-days-raid-failover', date='2026-12-16', part=None, urn=None,
   tag='CCTV · STORAGE DESIGN', title='How to size CCTV storage for 120 days: RAID, hot spares and a failover unit',
