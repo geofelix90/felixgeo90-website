@@ -47,7 +47,7 @@
     const site=Math.min(...SYS.map(s=>lvl[s]));
     document.getElementById('ktier').textContent=site?'Tier '+R[site]:'Below Tier I';
     document.getElementById('ktierl').textContent=site?`${NAMES[site]} · indicative site Tier`:'Basic Tier I items are missing';
-    document.getElementById('sys').innerHTML=SYS.map(s=>`<div class="b"><span>${s}</span><div class="t"><i style="width:${lvl[s]/4*100}%;background:${lvl[s]===site?'#F59E0B':'#1d3fd9'}"></i></div><span>${lvl[s]?'Tier '+R[lvl[s]]:'—'}</span></div>`).join('');
+    document.getElementById('sys').innerHTML=SYS.map(s=>`<div class="b"><span>${s}</span><div class="t"><i style="width:${lvl[s]/4*100}%;background:${lvl[s]===site?'#F59E0B':'#0F766E'}"></i></div><span>${lvl[s]?'Tier '+R[lvl[s]]:'—'}</span></div>`).join('');
     const next=site+1,gaps=next<=4?Q.filter(q=>q[2]<=next&&!has(q[1])):[];
     document.getElementById('gapt').textContent=next<=4?`Gaps to Tier ${R[next]} (${NAMES[next]})`:'No gaps: all Tier IV items ticked';
     document.getElementById('gaps').innerHTML=gaps.map(q=>`<li style="margin-bottom:6px"><b style="color:var(--ink)">${q[0]}:</b> ${q[3]}</li>`).join('');

@@ -61,7 +61,7 @@
     const lph=kw*v('lpk');$('#kfuel').textContent=f(lph);$('#ktank').textContent=f(lph*v('hrs'));
     $('#kgens').textContent=`${tot} × ${f(S)} kVA`;
     $('#kgensb').innerHTML=`${n} needed${cfg==='n1'?' + 1 spare (N+1)':cfg==='2n'?` on side A + ${n} on side B (2N)`:' (N, no spare)'} · ${f(tot*S)} kVA installed`;
-    let g='';for(let i=0;i<tot;i++){const spare=(cfg==='n1'&&i===tot-1),b=cfg==='2n'&&i>=n;g+=`<span style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:32px;border-radius:7px;font:600 11px var(--mono);color:#fff;background:${spare?'#94A3B8':b?'#F59E0B':'#1d3fd9'}">${spare?'SPARE':(b?'B':'A')+(b?i-n+1:i+1)}</span>`;}
+    let g='';for(let i=0;i<tot;i++){const spare=(cfg==='n1'&&i===tot-1),b=cfg==='2n'&&i>=n;g+=`<span style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:32px;border-radius:7px;font:600 11px var(--mono);color:#fff;background:${spare?'#94A3B8':b?'#F59E0B':'#0F766E'}">${spare?'SPARE':(b?'B':'A')+(b?i-n+1:i+1)}</span>`;}
     $('#gensv').innerHTML=g;
     $('#sum').textContent=`${f(kw)} kW running load · PF ${pf} · ${v('der')}% derating · ${cfg==='n'?'N':cfg==='n1'?'N+1':'2N'}`;
     $('#tbl').innerHTML=`<tr><td>UPS input (IT ÷ eff × recharge)</td><td>${f(upsIn)} kW</td></tr><tr><td>+ Mechanical</td><td>${f(v('mech'))} kW</td></tr><tr><td>+ Other</td><td>${f(v('oth'))} kW</td></tr><tr><td>Running load</td><td>${f(kw)} kW · ${f(kw/pf)} kVA</td></tr><tr><td>+ ${v('mar')}% margin, ${v('der')}% derating</td><td>${f(req)} kVA</td></tr><tr><td>Fuel for ${v('hrs')} h</td><td>${f(lph*v('hrs'))} L</td></tr>`;

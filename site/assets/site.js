@@ -67,8 +67,8 @@
     (function loop() {
       requestAnimationFrame(loop); if (!on) return; x.clearRect(0, 0, W, H); const L = 140 * devicePixelRatio;
       P.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
-      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < L) { x.strokeStyle = `rgba(169,188,255,${(1 - d / L) * 0.35})`; x.lineWidth = devicePixelRatio; x.beginPath(); x.moveTo(P[i].x, P[i].y); x.lineTo(P[j].x, P[j].y); x.stroke(); } }
-      x.fillStyle = 'rgba(169,188,255,.8)'; P.forEach(p => { x.beginPath(); x.arc(p.x, p.y, 1.8 * devicePixelRatio, 0, 7); x.fill(); });
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < L) { x.strokeStyle = `rgba(94,234,212,${(1 - d / L) * 0.35})`; x.lineWidth = devicePixelRatio; x.beginPath(); x.moveTo(P[i].x, P[i].y); x.lineTo(P[j].x, P[j].y); x.stroke(); } }
+      x.fillStyle = 'rgba(94,234,212,.8)'; P.forEach(p => { x.beginPath(); x.arc(p.x, p.y, 1.8 * devicePixelRatio, 0, 7); x.fill(); });
     })();
   }
 

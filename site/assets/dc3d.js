@@ -54,7 +54,7 @@
     let y = 30; const rows = [2, 1, 1, 2, 1, 4, 1, 1, 2, 2, 1, 2, 1, 1, 2, 4];
     rows.forEach((u, i) => { const uh = u * 34; if (y + uh > h - 30) return; g.fillStyle = i % 5 === 3 ? '#232d3b' : '#1a2330'; g.fillRect(18, y, w - 36, uh - 4);
       g.fillStyle = '#0c1118'; for (let k = 0; k < (u > 1 ? 10 : 8); k++) g.fillRect(28 + k * 20, y + 6, 14, uh - 16);
-      g.fillStyle = i % 3 ? '#38f2d0' : '#a9bcff'; g.fillRect(w - 40, y + 8, 6, 6); g.fillStyle = i % 4 ? '#22c55e' : '#f59e0b'; g.fillRect(w - 30, y + 8, 6, 6); y += uh; });
+      g.fillStyle = i % 3 ? '#38f2d0' : '#5eead4'; g.fillRect(w - 40, y + 8, 6, 6); g.fillStyle = i % 4 ? '#22c55e' : '#f59e0b'; g.fillRect(w - 30, y + 8, 6, 6); y += uh; });
     // perforated door overlay
     g.fillStyle = 'rgba(30,40,54,.55)'; for (let yy = 0; yy < h; yy += 9) for (let xx = (yy / 9) % 2 ? 4 : 0; xx < w; xx += 9) { g.beginPath(); g.arc(xx, yy, 2.2, 0, 7); g.fill(); }
     g.fillStyle = 'rgba(15,22,32,.7)'; g.fillRect(0, 0, w, 14); g.fillRect(0, h - 14, w, 14); g.fillRect(0, 0, 10, h); g.fillRect(w - 10, 0, 10, h);
@@ -69,19 +69,19 @@
   const crahFront = tex(512, 512, (g, w, h) => {
     g.fillStyle = '#e8ecf0'; g.fillRect(0, 0, w, h); g.fillStyle = '#cfd6dd'; g.fillRect(0, h * 0.06, w, 4);
     g.fillStyle = '#aab6c2'; for (let y = 60; y < 300; y += 12) g.fillRect(40, y, w - 80, 5);
-    g.fillStyle = '#0f172a'; g.fillRect(60, 340, 150, 90); g.fillStyle = '#a9bcff'; g.font = 'bold 34px monospace'; g.fillText('21.5°', 74, 398); g.fillStyle = '#94a3b8'; g.font = '16px monospace'; g.fillText('SUPPLY', 76, 420);
+    g.fillStyle = '#0f172a'; g.fillRect(60, 340, 150, 90); g.fillStyle = '#5eead4'; g.font = 'bold 34px monospace'; g.fillText('21.5°', 74, 398); g.fillStyle = '#94a3b8'; g.font = '16px monospace'; g.fillText('SUPPLY', 76, 420);
     g.strokeStyle = '#cbd5e1'; g.lineWidth = 3; g.strokeRect(250, 330, 220, 140); g.beginPath(); g.moveTo(w / 2, 300); g.lineTo(w / 2, 320); g.stroke();
   });
   const upsFront = tex(256, 640, (g, w, h) => {
     g.fillStyle = '#e8ecf0'; g.fillRect(0, 0, w, h); g.fillStyle = '#0f172a'; g.fillRect(40, 70, w - 80, 110);
     g.strokeStyle = '#22c55e'; g.lineWidth = 3; g.beginPath(); for (let x = 0; x < w - 100; x += 4) g.lineTo(50 + x, 140 - Math.sin(x / 14) * 22); g.stroke();
-    g.fillStyle = '#a9bcff'; g.font = 'bold 22px monospace'; g.fillText('ONLINE', 54, 100);
+    g.fillStyle = '#5eead4'; g.font = 'bold 22px monospace'; g.fillText('ONLINE', 54, 100);
     g.fillStyle = '#b7c2cd'; for (let y = 230; y < h - 40; y += 14) g.fillRect(30, y, w - 60, 6);
-    g.fillStyle = '#1d3fd9'; g.fillRect(w - 60, 30, 26, 10);
+    g.fillStyle = '#0f766e'; g.fillRect(w - 60, 30, 26, 10);
   });
   const battFront = tex(256, 640, (g, w, h) => {
     g.fillStyle = '#2a3646'; g.fillRect(0, 0, w, h); g.fillStyle = '#212c39'; for (let y = 40; y < h - 30; y += 120) g.fillRect(22, y, w - 44, 100);
-    g.fillStyle = '#f59e0b'; g.fillRect(30, 18, 70, 12); g.fillStyle = '#14161a'; g.font = 'bold 12px sans-serif'; g.fillText('DC', 50, 28);
+    g.fillStyle = '#f59e0b'; g.fillRect(30, 18, 70, 12); g.fillStyle = '#0b1220'; g.font = 'bold 12px sans-serif'; g.fillText('DC', 50, 28);
     g.fillStyle = '#1a2330'; for (let y = 60; y < h - 40; y += 120) for (let x = 40; x < w - 40; x += 28) g.fillRect(x, y + 20, 18, 50);
   });
   const msbFront = tex(512, 640, (g, w, h) => {
@@ -116,12 +116,12 @@
     gen: S({ color: 0x435365, roughness: 0.55, metalness: 0.35 }), genSide: S({ map: genSide, roughness: 0.55, metalness: 0.35 }), genTop: S({ color: 0x3a4858, roughness: 0.6, metalness: 0.3 }),
     chill: S({ color: 0xdfe5ea, roughness: 0.45, metalness: 0.2 }), chillSide: S({ map: chillSide, roughness: 0.5, metalness: 0.3 }), guard: S({ map: fanGuard, roughness: 0.5, metalness: 0.5 }),
     steel: S({ color: 0xc5ced8, metalness: 0.85, roughness: 0.3 }), blade: S({ color: 0x9aa5b1, metalness: 0.6, roughness: 0.35 }),
-    trayA: S({ color: 0x4f6df0, metalness: 0.6, roughness: 0.35 }), trayB: S({ color: 0xf59e0b, metalness: 0.6, roughness: 0.35 }), trayOff: S({ color: 0xb6c2ce, metalness: 0.6, roughness: 0.4 }),
+    trayA: S({ color: 0x14b8a6, metalness: 0.6, roughness: 0.35 }), trayB: S({ color: 0xf59e0b, metalness: 0.6, roughness: 0.35 }), trayOff: S({ color: 0xb6c2ce, metalness: 0.6, roughness: 0.4 }),
     contain: new T.MeshPhysicalMaterial({ color: 0xa5f3fc, transparent: true, opacity: 0.18, roughness: 0.05, metalness: 0, envMapIntensity: 1.4, depthWrite: false }),
     cyl: S({ map: cylTex, roughness: 0.35, metalness: 0.4 }), red: S({ color: 0xb91c1c, roughness: 0.6, transparent: true, opacity: 0.65 }),
-    mint: new T.MeshBasicMaterial({ color: 0xa9bcff }), amberGlow: new T.MeshBasicMaterial({ color: 0xfbbf24 }), camBody: S({ color: 0xf8fafc, roughness: 0.3, metalness: 0.2 }), lens: S({ color: 0x14161a, roughness: 0.1, metalness: 0.8 })
+    mint: new T.MeshBasicMaterial({ color: 0x5eead4 }), amberGlow: new T.MeshBasicMaterial({ color: 0xfbbf24 }), camBody: S({ color: 0xf8fafc, roughness: 0.3, metalness: 0.2 }), lens: S({ color: 0x0b1220, roughness: 0.1, metalness: 0.8 })
   };
-  const ledMats = [0, 1, 2].map(() => new T.MeshBasicMaterial({ color: 0xa9bcff }));
+  const ledMats = [0, 1, 2].map(() => new T.MeshBasicMaterial({ color: 0x5eead4 }));
 
   // box with per-face materials: faces order +x,-x,+y,-y,+z,-z
   function box(w, h, d, mat, x, y, z, parent, opt = {}) {
@@ -138,7 +138,7 @@
       if (!o.isMesh || o.userData.keepMat) return;
       o.material = Array.isArray(o.material) ? o.material.map(x => x.clone()) : o.material.clone();
     });
-    const lm = new T.LineBasicMaterial({ color: 0x4f6df0, transparent: true, opacity: 0 });
+    const lm = new T.LineBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0 });
     const outl = []; group.traverse(o => { if (o.isMesh && !o.userData.noEdge && o.geometry.type === 'BoxGeometry') outl.push(o); });
     outl.forEach(o => { const e = new T.LineSegments(new T.EdgesGeometry(o.geometry), lm); e.position.copy(o.position); e.rotation.copy(o.rotation); e.renderOrder = 2; o.parent.add(e); });
     group.userData.lineMat = lm; group.userData.glow = 0; pickables.push(group); root.add(group); return group;
@@ -269,7 +269,7 @@
     }
     pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true;
   }
-  const marker = new T.Mesh(new T.RingGeometry(0.9, 1.04, 64), new T.MeshBasicMaterial({ color: 0x4f6df0, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+  const marker = new T.Mesh(new T.RingGeometry(0.9, 1.04, 64), new T.MeshBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
   marker.rotation.x = -Math.PI / 2; marker.position.y = 0.2; root.add(marker);
 
   // ---------- tiers & text ----------
@@ -431,7 +431,7 @@
       const tgt = p.userData.baseY + on * 0.1; p.position.y += (tgt - p.position.y) * 0.15;
     });
     if (!reduce) {
-      blink += dt; if (blink > 0.16) { blink = 0; const m = ledMats[(Math.random() * 3) | 0]; m.color.setHex(Math.random() < 0.5 ? 0x0f3a35 : 0xa9bcff); }
+      blink += dt; if (blink > 0.16) { blink = 0; const m = ledMats[(Math.random() * 3) | 0]; m.color.setHex(Math.random() < 0.5 ? 0x0f3a35 : 0x5eead4); }
       fans.forEach(f => f.rotation.y += dt * 7);
       heads.forEach(h => h.rotation.y = -h.userData.base + Math.PI + Math.sin(t * 0.6 + h.userData.phase) * 0.7);
       const bAct = TIERS[tier].bActive;
