@@ -1,66 +1,66 @@
 {
- "updated": "2026-12-27",
- "linkedinFollowers": 10246,
+ "updated": "2026-12-31",
+ "linkedinFollowers": 10398,
  "youtubeSubscribers": 234,
  "youtubeVideos": 19,
  "posts": [
   {
-   "date": "2026-12-26",
-   "title": "Where does the water in a data center actually go?",
-   "summary": "Cooling towers evaporate water, while closed loops reuse it but usually take more electricity.",
-   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542614152775688192"
+   "date": "2026-12-31",
+   "title": "2026: data center spending passed $1 trillion",
+   "summary": "Liquid cooling, new standards work and a new 20 MW build in Qatar.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544312453384450048"
   },
   {
-   "date": "2026-12-26",
-   "title": "AI clusters need far more fiber",
-   "summary": "Corning estimates AI needs over 10 times more fiber than a traditional data center.",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7542500331893440512"
+   "date": "2026-12-30",
+   "title": "How do you stop a data center fire without soaking the servers?",
+   "summary": "Detect early, warn people, then release a clean agent.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544063704078733312"
   },
   {
-   "date": "2026-12-25",
-   "title": "CDCP or CDCS first?",
-   "summary": "You need a valid CDCP when you pass the CDCS exam, so CDCP comes first.",
-   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542251750490005504"
+   "date": "2026-12-30",
+   "title": "One day to check the ELV side of a data center",
+   "summary": "Ten checks, from perimeter cameras to BMS alarms.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543949771238187008"
   },
   {
-   "date": "2026-12-25",
-   "title": "A coolant pump fails in a 100 kW AI rack: how long do you have?",
-   "summary": "Direct-to-chip cooling can suit non-stop AI training if it is designed for failure.",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7542183203869003776"
+   "date": "2026-12-29",
+   "title": "CDCP or RCDD first?",
+   "summary": "CDCP suits the operations path, RCDD the design path.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543701332269002752"
   },
   {
-   "date": "2026-12-25",
-   "title": "The TIA-942 data center cabling standard was updated",
-   "summary": "ANSI/TIA-942-C arrived in May 2024, so specifications that still say 942-B are worth a look.",
-   "url": "https://www.linkedin.com/feed/update/urn:li:share:7542137709193027584"
+   "date": "2026-12-29",
+   "title": "One wrong switch can take down a Tier III site",
+   "summary": "Uptime Institute research keeps pointing at procedures.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543587408856940545"
   },
   {
-   "date": "2026-12-24",
-   "title": "One AI rack can draw around 120 kW",
-   "summary": "The average rack in Uptime Institute surveys is still under 10 kW.",
-   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541889378135212032"
+   "date": "2026-12-28",
+   "title": "A full AI rack can draw around 120 kW",
+   "summary": "Far beyond what air can practically cool.",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543338923519995904"
   }
  ],
  "videos": [
   {
-   "date": "2026-12-27",
-   "title": "Can You Take the CISSP? The Experience Rule",
-   "url": "https://www.youtube.com/shorts/NnyZlgQa7IE"
+   "date": "2026-12-30",
+   "title": "Data Center Fire Suppression: How Fires Are Stopped",
+   "url": "https://www.youtube.com/shorts/cg2yXu8ktw4"
   },
   {
-   "date": "2026-12-26",
-   "title": "Data Center Water: Where Does It Actually Go?",
-   "url": "https://www.youtube.com/shorts/alH_hRTJPMQ"
+   "date": "2026-12-29",
+   "title": "CDCP or RCDD First? Data Center Certification Paths",
+   "url": "https://www.youtube.com/shorts/Afry92VO0Js"
   },
   {
-   "date": "2026-12-25",
-   "title": "CDCP vs CDCS: Which Data Center Certification First?",
-   "url": "https://www.youtube.com/shorts/7qg7nkSnmcs"
+   "date": "2026-12-29",
+   "title": "16 TB Disk Shows 14.55 TB? Sizing CCTV Storage",
+   "url": "https://www.youtube.com/shorts/qFTSLzO_kFs"
   },
   {
-   "date": "2026-12-25",
-   "title": "All 8 CISSP Domains in Under 20 Seconds",
-   "url": "https://www.youtube.com/shorts/cFEiGyPyeIE"
+   "date": "2026-12-28",
+   "title": "Why AI Data Centers Need Liquid Cooling",
+   "url": "https://www.youtube.com/shorts/nRhZ3HYaQaw"
   }
  ]
 }

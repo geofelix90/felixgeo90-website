@@ -4,7 +4,7 @@
   fetch(new URL('updates.json', me), { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     const n = v => Number(v).toLocaleString('en-US');
     const day = s => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    document.querySelectorAll('[data-live="li"]').forEach(e => e.lastChild.textContent = n(d.linkedinFollowers) + ' followers');
+    document.querySelectorAll('[data-live="li"]').forEach(e => e.lastChild.textContent = n(Math.floor(d.linkedinFollowers / 1000) * 1000) + '+ followers');
     const subs = document.querySelector('#ytSubs');
     if (subs && !subs.dataset.live) subs.textContent = n(d.youtubeSubscribers) + ' subscribers';
     const box = document.querySelector('#updates');
